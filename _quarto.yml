@@ -7,7 +7,6 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: Welcome
       - href: about.qmd
         text: About
       - text: Research
