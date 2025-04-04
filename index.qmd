@@ -1,0 +1,8 @@
+---
+title: "Welcome"
+about:
+    template: marquee
+    image: scheidegg.jpeg
+---
+
+

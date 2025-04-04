@@ -1,0 +1,10 @@
+---
+title: "Teaching"
+about:
+    template: trestles
+    image: scheidegg.jpeg
+    image-shape: rounded
+---
+
+
+

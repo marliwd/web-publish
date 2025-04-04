@@ -1,0 +1,40 @@
+---
+title: "Marli Dunietz"
+about:
+    template: trestles
+    image: sidebar/headshottall.jpg
+    image-width: 14em
+    image-shape: rounded
+    id: hero-heading
+    links:
+        - icon: twitter
+          text: twitter
+          href: https://twitter.com/marliwd    
+        - text: "{{< fa brands bluesky >}} Bluesky"
+          aria-label: "Bluesky"
+          href: https://bsky.app/profile/marliwd
+        - text: "{{< ai orcid >}} ORCiD"
+          href: https://orcid.org/0000-0001-9719-550X
+        - text: "{{< ai google-scholar >}} Google Scholar"
+          aria-label: "Google Scholar"
+          href: https://scholar.google.com/citations?user=H6fCaisAAAAJ&hl=en
+
+---
+
+::: {#hero-heading}
+<div class="h1">This page is under construction</div>
+
+I am a doctoral candidate in political science at Florida State University and a Fellow at the Leroy Collins Institute. 
+
+My research explores how ordinary citizens perceive politics—how they interpret the interests, incentives, and actions of political elites and fellow citizens. Using quantitative methods, formal models, and controlled experiments, I examine these “lay theories” to better understand what people believe about their political world and how these beliefs influence their behaviors.
+
+My current work focuses on social norms, self-censorship, and trust in media. Learn more about my current and past projects.
+
+## Education
+
+Florida State University | PhD in Political Science | 2021 - current
+
+University of Pittsburgh | MA in Economics | 2014 - 2019
+
+Princeton University | AB in Mathematics | 2006 - 2011
+
