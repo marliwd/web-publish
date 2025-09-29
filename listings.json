@@ -1,6 +1,12 @@
 [
   {
     "listing": "/articles.html",
-    "items": []
+    "items": [
+      "/articles/guessing.html",
+      "/articles/causalmind.html",
+      "/articles/encoding.html",
+      "/articles/consensus.html",
+      "/articles/slider.html"
+    ]
   }
 ]
