@@ -3,8 +3,8 @@
     "listing": "/articles.html",
     "items": [
       "/articles/guessing.html",
-      "/articles/causalmind.html",
       "/articles/encoding.html",
+      "/articles/causalmind.html",
       "/articles/consensus.html",
       "/articles/slider.html"
     ]
