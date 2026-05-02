@@ -2,9 +2,10 @@
   {
     "listing": "/articles.html",
     "items": [
+      "/articles/aiprovenance.html",
       "/articles/guessing.html",
-      "/articles/encoding.html",
       "/articles/causalmind.html",
+      "/articles/encoding.html",
       "/articles/consensus.html",
       "/articles/slider.html"
     ]
