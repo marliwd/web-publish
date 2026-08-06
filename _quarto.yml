@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - CNAME
+    - robots.txt
 
 jupyter:
   kernel_name: python3

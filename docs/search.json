@@ -14,13 +14,6 @@
     "text": "Florida State University | PhD in Political Science | 2021 - 2026 (expected)\nUniversity of Pittsburgh | MA in Economics (ABD) | 2014 - 2019\nPrinceton University | AB in Mathematics | 2006 - 2011"
   },
   {
-    "objectID": "articles/aiprovenance.html",
-    "href": "articles/aiprovenance.html",
-    "title": "Marli Dunietz",
-    "section": "",
-    "text": "title: “The Effects of Systematic AI- and Non-AI Image Labeling on Content Credibility” description: | Revise and resubmit at PNAS Nexus\nA registered report testing how systematic AI- and non-AI image labeling affects perceptions of content credibility.\ndate: “2026-04-15” categories: [survey experiment, generative AI, Bayesian learning, information] # image: “consensus.jpg” links: - name: Working paper (available on request) url: “#” # - name: Publisher # url: “https://doi.org/…”"
-  },
-  {
     "objectID": "articles.html",
     "href": "articles.html",
     "title": "Research",
