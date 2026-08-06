@@ -1,0 +1,16 @@
+---
+title: "Research"
+listing:
+  contents: articles
+  type: default
+  sort: "date desc"
+  categories: true
+  fields: [title, journal, coauthors, description, date, image, categories]
+  date-format: "MMMM D, YYYY"
+  image-align: right
+  image-height: 150px
+  feed: false
+page-layout: full
+---
+
+<!-- ## Working Papers and Published Work -->

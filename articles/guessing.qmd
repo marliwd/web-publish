@@ -1,0 +1,16 @@
+---
+title: "Voting in the Dark"
+description: | 
+  How do beliefs about media partisanship influence willingness to vote without information? I present theory and experimental evidence showing that beliefs about the political alignment of news media and its audience shapes whether uninformed voters decide to abstain or vote without information. In experimental elections, I find that voters cast uninformative votes more frequently when media are misaligned than when media are nonpartisan, and least when media are aligned. I find this strategic behavior primarily among Trump voters, who are 50% more likely than Harris voters to cast uninformative votes. The asymmetrically strategic behavior results in a down-ballot advantage for the candidates favored by informed Trump voters both when media are aligned and when media are misaligned. 
+
+  [📄 View Working Paper (PDF)](https://www.dropbox.com/scl/fi/54vg4gldxrcedne7dip1s/Dunietz-PartisanMediaVotingInTheDark-JMP.pdf?rlkey=zo7zqickaxnqjd3uos695k69e&dl=0"){.btn .btn-primary}
+date-modified: "2025-09-29"
+categories: [electoral behavior, strategic voting, asymmetric information, media trust]
+# image: "guessing.jpg"
+links:
+  - name: Working paper (PDF)
+    url: "https://www.dropbox.com/scl/fi/54vg4gldxrcedne7dip1s/Dunietz-PartisanMediaVotingInTheDark-JMP.pdf?rlkey=zo7zqickaxnqjd3uos695k69e&dl=0"
+  # - name: Publisher
+  #   url: "https://doi.org/..."
+
+---

@@ -1,0 +1,17 @@
+---
+title: "Consensus is a Cue for Quality"
+description: |
+  Does bipartisan support for legislation signal high policy quality or undesirable policy concessions? Existing theories of elite cues offer competing predictions. We argue that this tension arises because citizens attend to both valence and spatial dimensions of policy, but the meaning of bipartisan support depends on which is focal. We develop a social learning model with focal information processing and test its implications using two preregistered survey experiments.
+  
+  [📄 View Working Paper (PDF)](https://www.dropbox.com/scl/fi/1ujcnsu2ud9yfvdwgs66n/DunietzTarpey-ConsensusCueforQuality.pdf?rlkey=f8p3drgkui8f12jtgpu0aq68j&dl=0){.btn .btn-primary}
+coauthors: ["with Matthew Tarpey"]
+date: "2024-08-18"
+categories: [survey experiment, perceived polarization, bipartisanship]
+# image: "consensus.jpg"
+links:
+  - name: Working paper (PDF)
+    url: "https://www.dropbox.com/scl/fi/1ujcnsu2ud9yfvdwgs66n/DunietzTarpey-ConsensusCueforQuality.pdf?rlkey=f8p3drgkui8f12jtgpu0aq68j&dl=0"
+  # - name: Publisher
+  #   url: "https://doi.org/..."
+
+---

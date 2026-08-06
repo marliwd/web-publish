@@ -1,0 +1,18 @@
+---
+title: "Casual Theories of Partisan Minds"
+description: |
+  Revise and resubmit at *American Journal of Political Science*
+  
+  Do Americans see partisanship as the source of other citizens’ policy preferences, or do they believe policy preferences determine what party others choose? These two worldviews induce divergent responses to information about others’ issue concerns: if party is a cause, then different issue concerns are correlated outcomes, but if it is a consequence, then different issues are substitute explanations. Using a laboratory experiment, I find that political independents consistently interpret others’ actions according to a policy-motivated theory, but partisans apply a double standard: they attribute co-partisans' policy preferences to individual preference, but attribute out-partisans' policy preferences to partisanship. However, these beliefs are not immutable; as participants learn about the variability in policy preferences within each party, they increasingly attribute others’ actions to issue-motivations.
+
+  [📄 View Working Paper (PDF)](https://www.dropbox.com/scl/fi/bi09tm03cy6s8b83k5xzr/Dunietz-Causal_Minds.pdf?rlkey=rvlwkbqvol3t40p426u6foo95&dl=0){.btn .btn-primary}
+date: "2026-03-06"
+categories: [laboratory experiment, political cognition, methodology]
+# image: "casualmodels.jpg"
+links:
+  - name: Working paper (PDF)
+    url: "https://www.dropbox.com/scl/fi/bi09tm03cy6s8b83k5xzr/Dunietz-Causal_Minds.pdf?rlkey=rvlwkbqvol3t40p426u6foo95&dl=0"
+  # - name: Publisher
+  #   url: "https://doi.org/..."
+---
+
