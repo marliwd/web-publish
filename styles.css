@@ -1,0 +1,22 @@
+/* Collapse the two-column "Published" metadata grid into a single
+   italicized line under the article description/link. */
+.quarto-title-meta {
+  display: block;
+  grid-template-columns: none;
+  margin-top: 0.25em;
+}
+
+.quarto-title-meta-heading {
+  display: none;
+}
+
+.quarto-title-meta-contents .date {
+  font-style: italic;
+  font-size: 0.9em;
+  opacity: 0.75;
+  margin-top: 0;
+}
+
+.quarto-title-meta-contents .date::before {
+  content: "Last updated ";
+}
