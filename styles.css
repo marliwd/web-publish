@@ -20,3 +20,27 @@
 .quarto-title-meta-contents .date::before {
   content: "Last updated ";
 }
+
+/* Same treatment on the Research listing page: drop the dedicated
+   date column and show it as an italic line under each entry instead. */
+.quarto-post {
+  flex-wrap: wrap;
+}
+
+.quarto-post .metadata {
+  flex-basis: 100%;
+  width: 100%;
+  order: 3;
+  margin-top: 0.25em;
+  padding-bottom: 0;
+}
+
+.quarto-post .listing-date {
+  font-style: italic;
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.quarto-post .listing-date::before {
+  content: "Last updated ";
+}
