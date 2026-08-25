@@ -18,6 +18,8 @@ website:
         text: About
       - text: Research
         href: articles.qmd
+      - href: classroom-experiments.qmd
+        text: Classroom experiments
       - href: "https://www.dropbox.com/scl/fi/pg876iu1f3g8mh98k4wjd/Dunietz-CV.pdf?rlkey=ygaxsx7k4s6m4mmwro3t1dqan&dl=0"
         text: CV
       # - text: Teaching

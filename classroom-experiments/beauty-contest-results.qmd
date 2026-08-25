@@ -1,0 +1,280 @@
+---
+title: "2/3 of the Average — Live Results"
+---
+
+[← Back to the guessing form](beauty-contest.qmd)
+
+```{=html}
+<div id="rc-card" class="rc-card">
+
+<div class="rc-stats">
+<div class="rc-stat">
+<span class="rc-stat-value" id="rc-count">0</span>
+<span class="rc-stat-label">Responses</span>
+</div>
+<div class="rc-stat">
+<span class="rc-stat-value" id="rc-average">–</span>
+<span class="rc-stat-label">Average guess</span>
+</div>
+<div class="rc-stat">
+<span class="rc-stat-value" id="rc-target">–</span>
+<span class="rc-stat-label">2/3 of average</span>
+</div>
+</div>
+
+<div id="rc-chart-wrap" class="rc-chart-wrap">
+<div id="rc-chart" class="rc-chart"></div>
+<div id="rc-tooltip" class="rc-tooltip" hidden></div>
+</div>
+
+<div id="rc-list-wrap">
+<h3 class="rc-list-heading">Latest submissions</h3>
+<div id="rc-list" class="rc-list"></div>
+</div>
+
+</div>
+```
+
+<style>
+.rc-card {
+  max-width: 900px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.rc-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 1em;
+  margin-bottom: 1.75em;
+  flex-wrap: wrap;
+}
+
+.rc-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rc-stat-value {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #2c7be5;
+}
+
+.rc-stat-label {
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+.rc-chart-wrap {
+  position: relative;
+  margin-bottom: 1.5em;
+}
+
+.rc-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 160px;
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  padding-bottom: 2px;
+}
+
+.rc-bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 0;
+  cursor: default;
+}
+
+.rc-bar {
+  width: 100%;
+  background: #2c7be5;
+  border-radius: 2px 2px 0 0;
+  min-height: 2px;
+  transition: height 0.2s ease, background 0.15s ease;
+}
+
+.rc-bar-wrap:hover .rc-bar {
+  background: #1a63c9;
+}
+
+.rc-bar-label {
+  font-size: 0.6em;
+  opacity: 0.55;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.rc-tooltip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: #1f2937;
+  color: #fff;
+  padding: 0.4em 0.65em;
+  border-radius: 6px;
+  font-size: 0.8em;
+  line-height: 1.4;
+  max-width: 220px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: translate(-50%, -100%);
+}
+
+.rc-list-heading {
+  font-size: 1em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.rc-list {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.9em;
+}
+
+.rc-list-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35em 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.rc-list-empty {
+  opacity: 0.6;
+  font-style: italic;
+}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
+  authDomain: "classroom-experiment---pbeauty.firebaseapp.com",
+  projectId: "classroom-experiment---pbeauty",
+  storageBucket: "classroom-experiment---pbeauty.firebasestorage.app",
+  messagingSenderId: "374038066922",
+  appId: "1:374038066922:web:f96537c4029ba45fc50993"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const MAX_GUESS = 100;
+
+const countEl = document.getElementById("rc-count");
+const averageEl = document.getElementById("rc-average");
+const targetEl = document.getElementById("rc-target");
+const chartEl = document.getElementById("rc-chart");
+const listEl = document.getElementById("rc-list");
+const tooltipEl = document.getElementById("rc-tooltip");
+
+const bars = [];
+let bucketNames = [];
+
+for (let v = 0; v <= MAX_GUESS; v++) {
+  const wrap = document.createElement("div");
+  wrap.className = "rc-bar-wrap";
+
+  const bar = document.createElement("div");
+  bar.className = "rc-bar";
+  bar.style.height = "2px";
+  wrap.appendChild(bar);
+
+  if (v % 10 === 0) {
+    const label = document.createElement("span");
+    label.className = "rc-bar-label";
+    label.textContent = v;
+    wrap.appendChild(label);
+  }
+
+  wrap.addEventListener("mouseenter", function () {
+    const names = bucketNames[v] || [];
+    if (names.length === 0) return;
+    tooltipEl.textContent = v + ": " + names.join(", ");
+    tooltipEl.hidden = false;
+  });
+  wrap.addEventListener("mousemove", function (event) {
+    if (tooltipEl.hidden) return;
+    tooltipEl.style.left = event.clientX + "px";
+    tooltipEl.style.top = (event.clientY - 10) + "px";
+  });
+  wrap.addEventListener("mouseleave", function () {
+    tooltipEl.hidden = true;
+  });
+
+  chartEl.appendChild(wrap);
+  bars.push(bar);
+}
+
+const q = query(collection(db, "beautyContestGuesses"), orderBy("timestamp", "desc"));
+
+onSnapshot(q, function (snapshot) {
+  const guesses = [];
+  const rows = [];
+
+  snapshot.forEach(function (doc) {
+    const data = doc.data();
+    if (typeof data.guess === "number") {
+      guesses.push(data.guess);
+      rows.push(data);
+    }
+  });
+
+  countEl.textContent = guesses.length;
+
+  if (guesses.length === 0) {
+    averageEl.textContent = "–";
+    targetEl.textContent = "–";
+  } else {
+    const average = guesses.reduce((a, b) => a + b, 0) / guesses.length;
+    averageEl.textContent = average.toFixed(1);
+    targetEl.textContent = (average * 2 / 3).toFixed(1);
+  }
+
+  bucketNames = new Array(MAX_GUESS + 1).fill(null).map(function () { return []; });
+  rows.forEach(function (r) {
+    if (Number.isInteger(r.guess) && r.guess >= 0 && r.guess <= MAX_GUESS) {
+      bucketNames[r.guess].push(r.screenname);
+    }
+  });
+
+  const counts = bucketNames.map(function (names) { return names.length; });
+  const maxCount = Math.max(1, ...counts);
+
+  bars.forEach(function (bar, idx) {
+    bar.style.height = Math.max(2, (counts[idx] / maxCount) * 150) + "px";
+  });
+
+  listEl.replaceChildren();
+  if (rows.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "rc-list-empty";
+    empty.textContent = "No submissions yet.";
+    listEl.appendChild(empty);
+  } else {
+    rows.slice(0, 50).forEach(function (r) {
+      const row = document.createElement("div");
+      row.className = "rc-list-row";
+      const name = document.createElement("span");
+      name.textContent = r.screenname;
+      const guess = document.createElement("span");
+      guess.textContent = r.guess;
+      row.appendChild(name);
+      row.appendChild(guess);
+      listEl.appendChild(row);
+    });
+  }
+});
+</script>

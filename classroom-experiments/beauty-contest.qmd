@@ -1,0 +1,213 @@
+---
+title: "2/3 of the Average"
+---
+
+In this classic game-theory experiment, everyone guesses a whole number between 0 and 100. The winner is whoever guesses closest to **two-thirds of the average of all guesses**. Think about how far you want to reason through what everyone else is thinking!
+
+[View live results →](beauty-contest-results.qmd)
+
+```{=html}
+<div id="beauty-contest-card" class="bc-card">
+
+<form id="beauty-contest-form" class="bc-form">
+<div class="bc-field">
+<label for="bc-name">Your full name</label>
+<input type="text" id="bc-name" name="bc-name" required autocomplete="name">
+</div>
+
+<div class="bc-field">
+<label for="bc-screenname">Screen name <span class="bc-hint">(shown on the in-class results)</span></label>
+<input type="text" id="bc-screenname" name="bc-screenname" required>
+</div>
+
+<div class="bc-field">
+<label for="bc-guess">Your guess <span class="bc-hint">(a whole number, 0–100)</span></label>
+<input type="number" id="bc-guess" name="bc-guess" min="0" max="100" step="1" required>
+</div>
+
+<p id="bc-error" class="bc-error" hidden></p>
+
+<button type="submit" class="bc-submit">Submit guess</button>
+</form>
+
+<div id="beauty-contest-confirm" class="bc-confirm" hidden>
+<p class="bc-confirm-title">Thanks, <span id="bc-confirm-name"></span> — your guess has been recorded!</p>
+<p class="bc-confirm-detail">
+Screen name: <strong id="bc-confirm-screenname"></strong><br>
+Guess: <strong id="bc-confirm-guess"></strong>
+</p>
+<a href="beauty-contest-results.html" class="bc-submit bc-submit-secondary" style="display:block; text-decoration:none; text-align:center; margin-bottom:0.6em;">View live results</a>
+<button type="button" id="bc-reset" class="bc-submit bc-submit-secondary">Submit another response</button>
+</div>
+
+</div>
+```
+
+<style>
+.bc-card {
+  max-width: 420px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.bc-field {
+  margin-bottom: 1.1em;
+}
+
+.bc-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35em;
+  font-size: 0.95em;
+}
+
+.bc-hint {
+  font-weight: 400;
+  opacity: 0.65;
+  font-size: 0.85em;
+}
+
+.bc-field input {
+  width: 100%;
+  padding: 0.55em 0.7em;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.bc-field input:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44,123,229,0.15);
+}
+
+.bc-error {
+  color: #c0392b;
+  font-size: 0.9em;
+  margin: -0.5em 0 1em;
+}
+
+.bc-submit {
+  width: 100%;
+  padding: 0.7em;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bc-submit:hover {
+  background: #1a63c9;
+}
+
+.bc-submit-secondary {
+  background: transparent;
+  color: #2c7be5;
+  border: 1px solid #2c7be5;
+  margin-top: 0.5em;
+}
+
+.bc-submit-secondary:hover {
+  background: rgba(44,123,229,0.08);
+}
+
+.bc-confirm {
+  text-align: center;
+}
+
+.bc-confirm-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.bc-confirm-detail {
+  opacity: 0.8;
+  margin-bottom: 1.2em;
+}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
+  authDomain: "classroom-experiment---pbeauty.firebaseapp.com",
+  projectId: "classroom-experiment---pbeauty",
+  storageBucket: "classroom-experiment---pbeauty.firebasestorage.app",
+  messagingSenderId: "374038066922",
+  appId: "1:374038066922:web:f96537c4029ba45fc50993"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const form = document.getElementById("beauty-contest-form");
+const errorEl = document.getElementById("bc-error");
+const confirmEl = document.getElementById("beauty-contest-confirm");
+const resetBtn = document.getElementById("bc-reset");
+const submitBtn = form.querySelector(".bc-submit");
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  errorEl.hidden = true;
+
+  const name = document.getElementById("bc-name").value.trim();
+  const screenname = document.getElementById("bc-screenname").value.trim();
+  const guessRaw = document.getElementById("bc-guess").value;
+  const guess = Number(guessRaw);
+
+  if (!name || !screenname) {
+    errorEl.textContent = "Please fill in your name and screen name.";
+    errorEl.hidden = false;
+    return;
+  }
+  if (!Number.isInteger(guess) || guess < 0 || guess > 100) {
+    errorEl.textContent = "Your guess must be a whole number between 0 and 100.";
+    errorEl.hidden = false;
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting…";
+
+  try {
+    await addDoc(collection(db, "beautyContestGuesses"), {
+      name: name,
+      screenname: screenname,
+      guess: guess,
+      timestamp: serverTimestamp()
+    });
+
+    document.getElementById("bc-confirm-name").textContent = name;
+    document.getElementById("bc-confirm-screenname").textContent = screenname;
+    document.getElementById("bc-confirm-guess").textContent = guess;
+
+    form.hidden = true;
+    confirmEl.hidden = false;
+  } catch (err) {
+    console.error(err);
+    errorEl.textContent = "Something went wrong submitting your guess. Please try again.";
+    errorEl.hidden = false;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit guess";
+  }
+});
+
+resetBtn.addEventListener("click", function () {
+  form.reset();
+  form.hidden = false;
+  confirmEl.hidden = true;
+});
+</script>
