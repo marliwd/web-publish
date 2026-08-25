@@ -7,7 +7,7 @@ description: |
 
 coauthors: ["with Felipe Araujo and others"]
 date: "2016-05-14"
-categories: [experimental economics, real effort tasks, methodology]
+categories: [experimental economics, real effort tasks, methodology, laboratory experiment]
 # image: "decoding.jpg"
 links:
   # - name: Working paper (available upon request)

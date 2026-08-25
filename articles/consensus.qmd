@@ -6,7 +6,7 @@ description: |
   [📄 View Working Paper (PDF)](https://www.dropbox.com/scl/fi/1ujcnsu2ud9yfvdwgs66n/DunietzTarpey-ConsensusCueforQuality.pdf?rlkey=f8p3drgkui8f12jtgpu0aq68j&dl=0){.btn .btn-primary}
 coauthors: ["with Matthew Tarpey"]
 date: "2024-08-18"
-categories: [survey experiment, perceived polarization, bipartisanship]
+categories: [survey experiment, perceived polarization, bipartisanship, formal model]
 # image: "consensus.jpg"
 links:
   - name: Working paper (PDF)

@@ -5,7 +5,7 @@ description: |
 
   [📄 View Working Paper (PDF)](https://www.dropbox.com/scl/fi/54vg4gldxrcedne7dip1s/Dunietz-PartisanMediaVotingInTheDark-JMP.pdf?rlkey=zo7zqickaxnqjd3uos695k69e&dl=0){.btn .btn-primary}
 date: "2025-09-29"
-categories: [electoral behavior, strategic voting, asymmetric information, media trust]
+categories: [electoral behavior, strategic voting, asymmetric information, media trust, formal model]
 # image: "guessing.jpg"
 links:
   - name: Working paper (PDF)

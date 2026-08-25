@@ -7,7 +7,7 @@ description: |
 
   [📄 View Working Paper (PDF)](https://www.dropbox.com/scl/fi/bi09tm03cy6s8b83k5xzr/Dunietz-Causal_Minds.pdf?rlkey=rvlwkbqvol3t40p426u6foo95&dl=0){.btn .btn-primary}
 date: "2026-03-06"
-categories: [laboratory experiment, political cognition, methodology]
+categories: [laboratory experiment, political cognition, methodology, Bayesian learning, formal model, meta-analysis]
 # image: "casualmodels.jpg"
 links:
   - name: Working paper (PDF)
