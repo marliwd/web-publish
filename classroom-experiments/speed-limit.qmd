@@ -1,0 +1,213 @@
+---
+title: "The Speed Limit Game"
+---
+
+You're driving on a highway where the posted speed limit is **65 MPH**. How fast are you actually driving? You're better off the closer you are to the **modal speed** everyone else picks: go faster and you'll be stuck behind slower drivers; go slower and you'll get tailgated.
+
+[View live results →](speed-limit-results.qmd)
+
+```{=html}
+<div id="sl-card" class="sl-card">
+
+<form id="sl-form" class="sl-form">
+<div class="sl-field">
+<label for="sl-name">Your full name</label>
+<input type="text" id="sl-name" name="sl-name" required autocomplete="name">
+</div>
+
+<div class="sl-field">
+<label for="sl-screenname">Screen name <span class="sl-hint">(shown on the in-class results)</span></label>
+<input type="text" id="sl-screenname" name="sl-screenname" required>
+</div>
+
+<div class="sl-field">
+<label for="sl-speed">Your speed <span class="sl-hint">(whole number MPH, 0–120)</span></label>
+<input type="number" id="sl-speed" name="sl-speed" min="0" max="120" step="1" required>
+</div>
+
+<p id="sl-error" class="sl-error" hidden></p>
+
+<button type="submit" class="sl-submit">Submit speed</button>
+</form>
+
+<div id="sl-confirm" class="sl-confirm" hidden>
+<p class="sl-confirm-title">Thanks, <span id="sl-confirm-name"></span> — your speed has been recorded!</p>
+<p class="sl-confirm-detail">
+Screen name: <strong id="sl-confirm-screenname"></strong><br>
+Speed: <strong id="sl-confirm-speed"></strong> MPH
+</p>
+<a href="speed-limit-results.html" class="sl-submit sl-submit-secondary" style="display:block; text-decoration:none; text-align:center; margin-bottom:0.6em;">View live results</a>
+<button type="button" id="sl-reset" class="sl-submit sl-submit-secondary">Submit another response</button>
+</div>
+
+</div>
+```
+
+<style>
+.sl-card {
+  max-width: 420px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.sl-field {
+  margin-bottom: 1.1em;
+}
+
+.sl-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35em;
+  font-size: 0.95em;
+}
+
+.sl-hint {
+  font-weight: 400;
+  opacity: 0.65;
+  font-size: 0.85em;
+}
+
+.sl-field input {
+  width: 100%;
+  padding: 0.55em 0.7em;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.sl-field input:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44,123,229,0.15);
+}
+
+.sl-error {
+  color: #c0392b;
+  font-size: 0.9em;
+  margin: -0.5em 0 1em;
+}
+
+.sl-submit {
+  width: 100%;
+  padding: 0.7em;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.sl-submit:hover {
+  background: #1a63c9;
+}
+
+.sl-submit-secondary {
+  background: transparent;
+  color: #2c7be5;
+  border: 1px solid #2c7be5;
+  margin-top: 0.5em;
+}
+
+.sl-submit-secondary:hover {
+  background: rgba(44,123,229,0.08);
+}
+
+.sl-confirm {
+  text-align: center;
+}
+
+.sl-confirm-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.sl-confirm-detail {
+  opacity: 0.8;
+  margin-bottom: 1.2em;
+}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
+  authDomain: "classroom-experiment---pbeauty.firebaseapp.com",
+  projectId: "classroom-experiment---pbeauty",
+  storageBucket: "classroom-experiment---pbeauty.firebasestorage.app",
+  messagingSenderId: "374038066922",
+  appId: "1:374038066922:web:f96537c4029ba45fc50993"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const form = document.getElementById("sl-form");
+const errorEl = document.getElementById("sl-error");
+const confirmEl = document.getElementById("sl-confirm");
+const resetBtn = document.getElementById("sl-reset");
+const submitBtn = form.querySelector(".sl-submit");
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  errorEl.hidden = true;
+
+  const name = document.getElementById("sl-name").value.trim();
+  const screenname = document.getElementById("sl-screenname").value.trim();
+  const speedRaw = document.getElementById("sl-speed").value;
+  const speed = Number(speedRaw);
+
+  if (!name || !screenname) {
+    errorEl.textContent = "Please fill in your name and screen name.";
+    errorEl.hidden = false;
+    return;
+  }
+  if (!Number.isInteger(speed) || speed < 0 || speed > 120) {
+    errorEl.textContent = "Your speed must be a whole number between 0 and 120.";
+    errorEl.hidden = false;
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting…";
+
+  try {
+    await addDoc(collection(db, "speedLimitGuesses"), {
+      name: name,
+      screenname: screenname,
+      speed: speed,
+      timestamp: serverTimestamp()
+    });
+
+    document.getElementById("sl-confirm-name").textContent = name;
+    document.getElementById("sl-confirm-screenname").textContent = screenname;
+    document.getElementById("sl-confirm-speed").textContent = speed;
+
+    form.hidden = true;
+    confirmEl.hidden = false;
+  } catch (err) {
+    console.error(err);
+    errorEl.textContent = "Something went wrong submitting your speed. Please try again.";
+    errorEl.hidden = false;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit speed";
+  }
+});
+
+resetBtn.addEventListener("click", function () {
+  form.reset();
+  form.hidden = false;
+  confirmEl.hidden = true;
+});
+</script>

@@ -1,0 +1,282 @@
+---
+title: "Speed Limit Game — Live Results"
+---
+
+[← Back to the guessing form](speed-limit.qmd)
+
+```{=html}
+<div id="sr-card" class="sr-card">
+
+<div class="sr-stats">
+<div class="sr-stat">
+<span class="sr-stat-value" id="sr-count">0</span>
+<span class="sr-stat-label">Responses</span>
+</div>
+<div class="sr-stat">
+<span class="sr-stat-value" id="sr-average">–</span>
+<span class="sr-stat-label">Average speed</span>
+</div>
+<div class="sr-stat">
+<span class="sr-stat-value" id="sr-mode">–</span>
+<span class="sr-stat-label">Modal speed (best target)</span>
+</div>
+</div>
+
+<div id="sr-chart-wrap" class="sr-chart-wrap">
+<div id="sr-chart" class="sr-chart"></div>
+<div id="sr-tooltip" class="sr-tooltip" hidden></div>
+</div>
+
+<div id="sr-list-wrap">
+<h3 class="sr-list-heading">Latest submissions</h3>
+<div id="sr-list" class="sr-list"></div>
+</div>
+
+</div>
+```
+
+<style>
+.sr-card {
+  max-width: 900px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.sr-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 1em;
+  margin-bottom: 1.75em;
+  flex-wrap: wrap;
+}
+
+.sr-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sr-stat-value {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #2c7be5;
+}
+
+.sr-stat-label {
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+.sr-chart-wrap {
+  position: relative;
+  margin-bottom: 1.5em;
+}
+
+.sr-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 160px;
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  padding-bottom: 2px;
+}
+
+.sr-bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 0;
+  cursor: default;
+}
+
+.sr-bar {
+  width: 100%;
+  background: #2c7be5;
+  border-radius: 2px 2px 0 0;
+  min-height: 2px;
+  transition: height 0.2s ease, background 0.15s ease;
+}
+
+.sr-bar-wrap:hover .sr-bar {
+  background: #1a63c9;
+}
+
+.sr-bar-label {
+  font-size: 0.6em;
+  opacity: 0.55;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.sr-tooltip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: #1f2937;
+  color: #fff;
+  padding: 0.4em 0.65em;
+  border-radius: 6px;
+  font-size: 0.8em;
+  line-height: 1.4;
+  max-width: 220px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: translate(-50%, -100%);
+}
+
+.sr-list-heading {
+  font-size: 1em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.sr-list {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.9em;
+}
+
+.sr-list-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35em 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.sr-list-empty {
+  opacity: 0.6;
+  font-style: italic;
+}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
+  authDomain: "classroom-experiment---pbeauty.firebaseapp.com",
+  projectId: "classroom-experiment---pbeauty",
+  storageBucket: "classroom-experiment---pbeauty.firebasestorage.app",
+  messagingSenderId: "374038066922",
+  appId: "1:374038066922:web:f96537c4029ba45fc50993"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const MAX_SPEED = 120;
+
+const countEl = document.getElementById("sr-count");
+const averageEl = document.getElementById("sr-average");
+const modeEl = document.getElementById("sr-mode");
+const chartEl = document.getElementById("sr-chart");
+const listEl = document.getElementById("sr-list");
+const tooltipEl = document.getElementById("sr-tooltip");
+
+const bars = [];
+let bucketNames = [];
+
+for (let v = 0; v <= MAX_SPEED; v++) {
+  const wrap = document.createElement("div");
+  wrap.className = "sr-bar-wrap";
+
+  const bar = document.createElement("div");
+  bar.className = "sr-bar";
+  bar.style.height = "2px";
+  wrap.appendChild(bar);
+
+  if (v % 10 === 0) {
+    const label = document.createElement("span");
+    label.className = "sr-bar-label";
+    label.textContent = v;
+    wrap.appendChild(label);
+  }
+
+  wrap.addEventListener("mouseenter", function () {
+    const names = bucketNames[v] || [];
+    if (names.length === 0) return;
+    tooltipEl.textContent = v + " MPH: " + names.join(", ");
+    tooltipEl.hidden = false;
+  });
+  wrap.addEventListener("mousemove", function (event) {
+    if (tooltipEl.hidden) return;
+    tooltipEl.style.left = event.clientX + "px";
+    tooltipEl.style.top = (event.clientY - 10) + "px";
+  });
+  wrap.addEventListener("mouseleave", function () {
+    tooltipEl.hidden = true;
+  });
+
+  chartEl.appendChild(wrap);
+  bars.push(bar);
+}
+
+const q = query(collection(db, "speedLimitGuesses"), orderBy("timestamp", "desc"));
+
+onSnapshot(q, function (snapshot) {
+  const speeds = [];
+  const rows = [];
+
+  snapshot.forEach(function (doc) {
+    const data = doc.data();
+    if (typeof data.speed === "number") {
+      speeds.push(data.speed);
+      rows.push(data);
+    }
+  });
+
+  countEl.textContent = speeds.length;
+
+  bucketNames = new Array(MAX_SPEED + 1).fill(null).map(function () { return []; });
+  rows.forEach(function (r) {
+    if (Number.isInteger(r.speed) && r.speed >= 0 && r.speed <= MAX_SPEED) {
+      bucketNames[r.speed].push(r.screenname);
+    }
+  });
+
+  const counts = bucketNames.map(function (names) { return names.length; });
+  const maxCount = Math.max(1, ...counts);
+
+  if (speeds.length === 0) {
+    averageEl.textContent = "–";
+    modeEl.textContent = "–";
+  } else {
+    const average = speeds.reduce((a, b) => a + b, 0) / speeds.length;
+    averageEl.textContent = average.toFixed(1);
+
+    const modeSpeed = counts.indexOf(maxCount);
+    modeEl.textContent = maxCount > 0 ? modeSpeed + " MPH" : "–";
+  }
+
+  bars.forEach(function (bar, idx) {
+    bar.style.height = Math.max(2, (counts[idx] / maxCount) * 150) + "px";
+  });
+
+  listEl.replaceChildren();
+  if (rows.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "sr-list-empty";
+    empty.textContent = "No submissions yet.";
+    listEl.appendChild(empty);
+  } else {
+    rows.slice(0, 50).forEach(function (r) {
+      const row = document.createElement("div");
+      row.className = "sr-list-row";
+      const name = document.createElement("span");
+      name.textContent = r.screenname;
+      const speed = document.createElement("span");
+      speed.textContent = r.speed + " MPH";
+      row.appendChild(name);
+      row.appendChild(speed);
+      listEl.appendChild(row);
+    });
+  }
+});
+</script>
