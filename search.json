@@ -1,5 +1,12 @@
 [
   {
+    "objectID": "classroom-experiments/speed-limit.html",
+    "href": "classroom-experiments/speed-limit.html",
+    "title": "The Speed Limit Game",
+    "section": "",
+    "text": "You’re driving on a highway where the posted speed limit is 65 MPH. How fast are you actually driving? You’re better off the closer you are to the modal speed everyone else picks: go faster and you’ll be stuck behind slower drivers; go slower and you’ll get tailgated.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nYour speed (whole number MPH, 0–120)\n\n\n\n\n\nSubmit speed\n\n\n\nThanks,  — your speed has been recorded!\n\nScreen name: \nSpeed:  MPH\n\nView live results\nSubmit another response"
+  },
+  {
     "objectID": "classroom-experiments/beauty-contest.html",
     "href": "classroom-experiments/beauty-contest.html",
     "title": "2/3 of the Average",
@@ -35,10 +42,17 @@
     "text": "← Back to the guessing form\n\n\n\n\n0\nResponses\n\n\n–\nAverage guess\n\n\n–\n2/3 of average\n\n\n\n\n\n\n\n\n\nLatest submissions"
   },
   {
+    "objectID": "classroom-experiments/speed-limit-results.html",
+    "href": "classroom-experiments/speed-limit-results.html",
+    "title": "Speed Limit Game — Live Results",
+    "section": "",
+    "text": "← Back to the guessing form\n\n\n\n\n0\nResponses\n\n\n–\nAverage speed\n\n\n–\nModal speed (best target)\n\n\n\n\n\n\n\n\n\nLatest submissions"
+  },
+  {
     "objectID": "classroom-experiments.html",
     "href": "classroom-experiments.html",
     "title": "Classroom Experiments",
     "section": "",
-    "text": "Interactive activities I use in class. Each one links to a short live activity that feeds results into a Google Form so we can plot them together in class.\n\n2/3 of the Average — a classic game-theory guessing game about how far to reason through what everyone else is thinking."
+    "text": "Interactive activities I use in class. Each one links to a short live activity with results we can pull up and discuss together in class.\n\n2/3 of the Average — a classic game-theory guessing game about how far to reason through what everyone else is thinking.\nThe Speed Limit Game — a coordination game about matching the pace of traffic rather than the posted speed limit."
   }
 ]
