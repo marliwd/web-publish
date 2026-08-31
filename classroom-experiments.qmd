@@ -5,4 +5,5 @@ title: "Classroom Experiments"
 Interactive activities I use in class. Each one links to a short live activity with results we can pull up and discuss together in class.
 
 - [2/3 of the Average](classroom-experiments/beauty-contest.qmd) — a classic game-theory guessing game about how far to reason through what everyone else is thinking.
-- [The Speed Limit Game](classroom-experiments/speed-limit.qmd) — a coordination game about matching the pace of traffic rather than the posted speed limit.
+- [The Speed Limit Game](classroom-experiments/speed-limit.qmd) — a coordination game.
+- [Battle of the Sexes](classroom-experiments/battle-of-sexes.qmd) — a twist on the classical game (credit Ariel Rubinstein).

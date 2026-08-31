@@ -1,0 +1,410 @@
+---
+title: "Battle of the Sexes — Live Results"
+---
+
+[← Back to the choice form](battle-of-sexes.qmd)
+
+```{=html}
+<div id="bosr-card" class="bosr-card">
+
+<div class="bosr-chart-section">
+<div class="bosr-bars">
+
+<div class="bosr-bar-group">
+<div class="bosr-bar-outer" id="bosr-bar-female"></div>
+<div class="bosr-bar-label">Female (<span id="bosr-female-total">0</span>)</div>
+</div>
+
+<div class="bosr-bar-group">
+<div class="bosr-bar-outer" id="bosr-bar-male"></div>
+<div class="bosr-bar-label">Male (<span id="bosr-male-total">0</span>)</div>
+</div>
+
+</div>
+
+<div class="bosr-legend">
+<span class="bosr-legend-item"><span class="bosr-swatch bosr-swatch-x"></span> Event X (female-preferred)</span>
+<span class="bosr-legend-item"><span class="bosr-swatch bosr-swatch-y"></span> Event Y (male-preferred)</span>
+</div>
+
+<div id="bosr-tooltip" class="bosr-tooltip" hidden></div>
+</div>
+
+<div class="bosr-payoffs">
+<h3 class="bosr-section-heading">Expected payoffs</h3>
+<div class="bosr-payoff-grid">
+<div class="bosr-payoff-tile">
+<span class="bosr-payoff-value" id="bosr-payoff-female-x">–</span>
+<span class="bosr-payoff-label">Female playing X</span>
+</div>
+<div class="bosr-payoff-tile">
+<span class="bosr-payoff-value" id="bosr-payoff-female-y">–</span>
+<span class="bosr-payoff-label">Female playing Y</span>
+</div>
+<div class="bosr-payoff-tile">
+<span class="bosr-payoff-value" id="bosr-payoff-male-x">–</span>
+<span class="bosr-payoff-label">Male playing X</span>
+</div>
+<div class="bosr-payoff-tile">
+<span class="bosr-payoff-value" id="bosr-payoff-male-y">–</span>
+<span class="bosr-payoff-label">Male playing Y</span>
+</div>
+</div>
+<p class="bosr-payoff-note">Expected payoff assumes you're matched with a random player of the other sex, using the current mix of X/Y choices on the other side.</p>
+</div>
+
+<div id="bosr-list-wrap">
+<h3 class="bosr-section-heading">Latest submissions</h3>
+<div id="bosr-list" class="bosr-list"></div>
+</div>
+
+</div>
+```
+
+<style>
+.bosr-card {
+  max-width: 700px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.bosr-chart-section {
+  position: relative;
+  margin-bottom: 2em;
+}
+
+.bosr-bars {
+  display: flex;
+  justify-content: center;
+  gap: 3em;
+  margin-bottom: 1em;
+}
+
+.bosr-bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bosr-bar-outer {
+  width: 110px;
+  height: 220px;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(0,0,0,0.03);
+}
+
+.bosr-bar-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75em;
+  opacity: 0.5;
+  text-align: center;
+  padding: 0 0.5em;
+}
+
+.bosr-segment {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 700;
+  transition: flex-grow 0.2s ease;
+  cursor: default;
+}
+
+.bosr-segment-x {
+  background: #2c7be5;
+}
+
+.bosr-segment-y {
+  background: #e07b39;
+}
+
+.bosr-bar-label {
+  margin-top: 0.6em;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.bosr-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5em;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.bosr-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.bosr-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.bosr-swatch-x {
+  background: #2c7be5;
+}
+
+.bosr-swatch-y {
+  background: #e07b39;
+}
+
+.bosr-tooltip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: #1f2937;
+  color: #fff;
+  padding: 0.4em 0.65em;
+  border-radius: 6px;
+  font-size: 0.8em;
+  line-height: 1.4;
+  max-width: 240px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: translate(-50%, -100%);
+}
+
+.bosr-section-heading {
+  font-size: 1em;
+  font-weight: 600;
+  margin-bottom: 0.75em;
+}
+
+.bosr-payoffs {
+  margin-bottom: 2em;
+}
+
+.bosr-payoff-grid {
+  display: flex;
+  justify-content: space-around;
+  gap: 1em;
+  flex-wrap: wrap;
+  margin-bottom: 0.75em;
+}
+
+.bosr-payoff-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+}
+
+.bosr-payoff-value {
+  font-size: 1.6em;
+  font-weight: 700;
+  color: #2c7be5;
+}
+
+.bosr-payoff-label {
+  font-size: 0.8em;
+  opacity: 0.7;
+  text-align: center;
+}
+
+.bosr-payoff-note {
+  font-size: 0.8em;
+  opacity: 0.6;
+  text-align: center;
+  margin: 0;
+}
+
+.bosr-list {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.9em;
+}
+
+.bosr-list-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35em 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.bosr-list-empty {
+  opacity: 0.6;
+  font-style: italic;
+}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
+  authDomain: "classroom-experiment---pbeauty.firebaseapp.com",
+  projectId: "classroom-experiment---pbeauty",
+  storageBucket: "classroom-experiment---pbeauty.firebasestorage.app",
+  messagingSenderId: "374038066922",
+  appId: "1:374038066922:web:f96537c4029ba45fc50993"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const barFemaleEl = document.getElementById("bosr-bar-female");
+const barMaleEl = document.getElementById("bosr-bar-male");
+const femaleTotalEl = document.getElementById("bosr-female-total");
+const maleTotalEl = document.getElementById("bosr-male-total");
+const tooltipEl = document.getElementById("bosr-tooltip");
+const listEl = document.getElementById("bosr-list");
+
+const payoffFemaleXEl = document.getElementById("bosr-payoff-female-x");
+const payoffFemaleYEl = document.getElementById("bosr-payoff-female-y");
+const payoffMaleXEl = document.getElementById("bosr-payoff-male-x");
+const payoffMaleYEl = document.getElementById("bosr-payoff-male-y");
+
+function buildBar(container, xNames, yNames) {
+  container.replaceChildren();
+  const total = xNames.length + yNames.length;
+
+  if (total === 0) {
+    const empty = document.createElement("div");
+    empty.className = "bosr-bar-empty";
+    empty.textContent = "No data yet";
+    container.appendChild(empty);
+    return;
+  }
+
+  const xSeg = document.createElement("div");
+  xSeg.className = "bosr-segment bosr-segment-x";
+  xSeg.style.flexGrow = String(xNames.length);
+  xSeg.style.flexBasis = "0";
+  if (xNames.length > 0) {
+    xSeg.textContent = xNames.length;
+  }
+  attachTooltip(xSeg, "Event X", xNames);
+
+  const ySeg = document.createElement("div");
+  ySeg.className = "bosr-segment bosr-segment-y";
+  ySeg.style.flexGrow = String(yNames.length);
+  ySeg.style.flexBasis = "0";
+  if (yNames.length > 0) {
+    ySeg.textContent = yNames.length;
+  }
+  attachTooltip(ySeg, "Event Y", yNames);
+
+  // column-reverse container: first child renders at the bottom
+  container.appendChild(xSeg);
+  container.appendChild(ySeg);
+}
+
+function attachTooltip(el, label, names) {
+  if (names.length === 0) return;
+  el.addEventListener("mouseenter", function () {
+    tooltipEl.textContent = label + ": " + names.join(", ");
+    tooltipEl.hidden = false;
+  });
+  el.addEventListener("mousemove", function (event) {
+    if (tooltipEl.hidden) return;
+    tooltipEl.style.left = event.clientX + "px";
+    tooltipEl.style.top = (event.clientY - 10) + "px";
+  });
+  el.addEventListener("mouseleave", function () {
+    tooltipEl.hidden = true;
+  });
+}
+
+function isFromToday(timestamp) {
+  if (!timestamp || typeof timestamp.toDate !== "function") return false;
+  const d = timestamp.toDate();
+  const now = new Date();
+  return d.getFullYear() === now.getFullYear() &&
+         d.getMonth() === now.getMonth() &&
+         d.getDate() === now.getDate();
+}
+
+const q = query(collection(db, "battleOfSexesGuesses"), orderBy("timestamp", "desc"));
+
+onSnapshot(q, function (snapshot) {
+  const femaleX = [];
+  const femaleY = [];
+  const maleX = [];
+  const maleY = [];
+  const rows = [];
+
+  snapshot.forEach(function (doc) {
+    const data = doc.data();
+    if (
+      (data.gender === "female" || data.gender === "male") &&
+      (data.strategy === "X" || data.strategy === "Y") &&
+      isFromToday(data.timestamp)
+    ) {
+      rows.push(data);
+      if (data.gender === "female" && data.strategy === "X") femaleX.push(data.screenname);
+      if (data.gender === "female" && data.strategy === "Y") femaleY.push(data.screenname);
+      if (data.gender === "male" && data.strategy === "X") maleX.push(data.screenname);
+      if (data.gender === "male" && data.strategy === "Y") maleY.push(data.screenname);
+    }
+  });
+
+  femaleTotalEl.textContent = femaleX.length + femaleY.length;
+  maleTotalEl.textContent = maleX.length + maleY.length;
+
+  buildBar(barFemaleEl, femaleX, femaleY);
+  buildBar(barMaleEl, maleX, maleY);
+
+  const maleTotal = maleX.length + maleY.length;
+  const femaleTotal = femaleX.length + femaleY.length;
+
+  if (maleTotal === 0) {
+    payoffFemaleXEl.textContent = "–";
+    payoffFemaleYEl.textContent = "–";
+  } else {
+    const pMaleX = maleX.length / maleTotal;
+    const pMaleY = maleY.length / maleTotal;
+    payoffFemaleXEl.textContent = (pMaleX * 2).toFixed(2);
+    payoffFemaleYEl.textContent = (pMaleY * 1).toFixed(2);
+  }
+
+  if (femaleTotal === 0) {
+    payoffMaleXEl.textContent = "–";
+    payoffMaleYEl.textContent = "–";
+  } else {
+    const pFemaleX = femaleX.length / femaleTotal;
+    const pFemaleY = femaleY.length / femaleTotal;
+    payoffMaleXEl.textContent = (pFemaleX * 1).toFixed(2);
+    payoffMaleYEl.textContent = (pFemaleY * 2).toFixed(2);
+  }
+
+  listEl.replaceChildren();
+  if (rows.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "bosr-list-empty";
+    empty.textContent = "No submissions yet.";
+    listEl.appendChild(empty);
+  } else {
+    rows.slice(0, 50).forEach(function (r) {
+      const row = document.createElement("div");
+      row.className = "bosr-list-row";
+      const name = document.createElement("span");
+      name.textContent = r.screenname + " (" + (r.gender === "female" ? "F" : "M") + ")";
+      const choice = document.createElement("span");
+      choice.textContent = "Event " + r.strategy;
+      row.appendChild(name);
+      row.appendChild(choice);
+      listEl.appendChild(row);
+    });
+  }
+});
+</script>

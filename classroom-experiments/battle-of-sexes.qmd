@@ -1,0 +1,256 @@
+---
+title: "Battle of the Sexes"
+---
+
+You and a randomly matched partner of the other sex are deciding which event to attend together tonight: **Event X** or **Event Y**. If you both pick the same event, you get to go together — but you have different favorites. If you pick different events, you each end up going alone.
+
+|                  | Male picks X | Male picks Y |
+|------------------|:------------:|:------------:|
+| **Female picks X** | Female 2, Male 1 | Female 0, Male 0 |
+| **Female picks Y** | Female 0, Male 0 | Female 1, Male 2 |
+
+Event X is the **female-preferred** outcome; Event Y is the **male-preferred** outcome. Play as your actual sex, and pick the event you'd choose.
+
+[View live results →](battle-of-sexes-results.qmd)
+
+```{=html}
+<div id="bos-card" class="bos-card">
+
+<form id="bos-form" class="bos-form">
+<div class="bos-field">
+<label for="bos-name">Your full name</label>
+<input type="text" id="bos-name" name="bos-name" required autocomplete="name">
+</div>
+
+<div class="bos-field">
+<label for="bos-screenname">Screen name <span class="bos-hint">(shown on the in-class results)</span></label>
+<input type="text" id="bos-screenname" name="bos-screenname" required>
+</div>
+
+<div class="bos-field">
+<label>Your sex</label>
+<div class="bos-radio-row">
+<label class="bos-radio"><input type="radio" name="bos-gender" value="female" required> Female</label>
+<label class="bos-radio"><input type="radio" name="bos-gender" value="male" required> Male</label>
+</div>
+</div>
+
+<div class="bos-field">
+<label>Your choice</label>
+<div class="bos-radio-row">
+<label class="bos-radio"><input type="radio" name="bos-strategy" value="X" required> Event X</label>
+<label class="bos-radio"><input type="radio" name="bos-strategy" value="Y" required> Event Y</label>
+</div>
+</div>
+
+<p id="bos-error" class="bos-error" hidden></p>
+
+<button type="submit" class="bos-submit">Submit choice</button>
+</form>
+
+<div id="bos-confirm" class="bos-confirm" hidden>
+<p class="bos-confirm-title">Thanks, <span id="bos-confirm-name"></span> — your choice has been recorded!</p>
+<p class="bos-confirm-detail">
+Screen name: <strong id="bos-confirm-screenname"></strong><br>
+Playing as: <strong id="bos-confirm-gender"></strong><br>
+Choice: <strong id="bos-confirm-strategy"></strong>
+</p>
+<a href="battle-of-sexes-results.html" class="bos-submit bos-submit-secondary" style="display:block; text-decoration:none; text-align:center; margin-bottom:0.6em;">View live results</a>
+<button type="button" id="bos-reset" class="bos-submit bos-submit-secondary">Submit another response</button>
+</div>
+
+</div>
+```
+
+<style>
+.bos-card {
+  max-width: 420px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.bos-field {
+  margin-bottom: 1.1em;
+}
+
+.bos-field > label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35em;
+  font-size: 0.95em;
+}
+
+.bos-hint {
+  font-weight: 400;
+  opacity: 0.65;
+  font-size: 0.85em;
+}
+
+.bos-field input[type="text"] {
+  width: 100%;
+  padding: 0.55em 0.7em;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.bos-field input[type="text"]:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44,123,229,0.15);
+}
+
+.bos-radio-row {
+  display: flex;
+  gap: 1.25em;
+}
+
+.bos-radio {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 400;
+  font-size: 0.95em;
+  cursor: pointer;
+}
+
+.bos-error {
+  color: #c0392b;
+  font-size: 0.9em;
+  margin: -0.5em 0 1em;
+}
+
+.bos-submit {
+  width: 100%;
+  padding: 0.7em;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bos-submit:hover {
+  background: #1a63c9;
+}
+
+.bos-submit-secondary {
+  background: transparent;
+  color: #2c7be5;
+  border: 1px solid #2c7be5;
+  margin-top: 0.5em;
+}
+
+.bos-submit-secondary:hover {
+  background: rgba(44,123,229,0.08);
+}
+
+.bos-confirm {
+  text-align: center;
+}
+
+.bos-confirm-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.bos-confirm-detail {
+  opacity: 0.8;
+  margin-bottom: 1.2em;
+}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
+  authDomain: "classroom-experiment---pbeauty.firebaseapp.com",
+  projectId: "classroom-experiment---pbeauty",
+  storageBucket: "classroom-experiment---pbeauty.firebasestorage.app",
+  messagingSenderId: "374038066922",
+  appId: "1:374038066922:web:f96537c4029ba45fc50993"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const form = document.getElementById("bos-form");
+const errorEl = document.getElementById("bos-error");
+const confirmEl = document.getElementById("bos-confirm");
+const resetBtn = document.getElementById("bos-reset");
+const submitBtn = form.querySelector(".bos-submit");
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  errorEl.hidden = true;
+
+  const name = document.getElementById("bos-name").value.trim();
+  const screenname = document.getElementById("bos-screenname").value.trim();
+  const genderInput = form.querySelector('input[name="bos-gender"]:checked');
+  const strategyInput = form.querySelector('input[name="bos-strategy"]:checked');
+
+  if (!name || !screenname) {
+    errorEl.textContent = "Please fill in your name and screen name.";
+    errorEl.hidden = false;
+    return;
+  }
+  if (!genderInput) {
+    errorEl.textContent = "Please select your sex.";
+    errorEl.hidden = false;
+    return;
+  }
+  if (!strategyInput) {
+    errorEl.textContent = "Please select Event X or Event Y.";
+    errorEl.hidden = false;
+    return;
+  }
+
+  const gender = genderInput.value;
+  const strategy = strategyInput.value;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting…";
+
+  try {
+    await addDoc(collection(db, "battleOfSexesGuesses"), {
+      name: name,
+      screenname: screenname,
+      gender: gender,
+      strategy: strategy,
+      timestamp: serverTimestamp()
+    });
+
+    document.getElementById("bos-confirm-name").textContent = name;
+    document.getElementById("bos-confirm-screenname").textContent = screenname;
+    document.getElementById("bos-confirm-gender").textContent = gender === "female" ? "Female" : "Male";
+    document.getElementById("bos-confirm-strategy").textContent = "Event " + strategy;
+
+    form.hidden = true;
+    confirmEl.hidden = false;
+  } catch (err) {
+    console.error(err);
+    errorEl.textContent = "Something went wrong submitting your choice. Please try again.";
+    errorEl.hidden = false;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit choice";
+  }
+});
+
+resetBtn.addEventListener("click", function () {
+  form.reset();
+  form.hidden = false;
+  confirmEl.hidden = true;
+});
+</script>

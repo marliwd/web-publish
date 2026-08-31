@@ -218,6 +218,15 @@ for (let v = 0; v <= MAX_GUESS; v++) {
   bars.push(bar);
 }
 
+function isFromToday(timestamp) {
+  if (!timestamp || typeof timestamp.toDate !== "function") return false;
+  const d = timestamp.toDate();
+  const now = new Date();
+  return d.getFullYear() === now.getFullYear() &&
+         d.getMonth() === now.getMonth() &&
+         d.getDate() === now.getDate();
+}
+
 const q = query(collection(db, "beautyContestGuesses"), orderBy("timestamp", "desc"));
 
 onSnapshot(q, function (snapshot) {
@@ -226,7 +235,7 @@ onSnapshot(q, function (snapshot) {
 
   snapshot.forEach(function (doc) {
     const data = doc.data();
-    if (typeof data.guess === "number") {
+    if (typeof data.guess === "number" && isFromToday(data.timestamp)) {
       guesses.push(data.guess);
       rows.push(data);
     }
