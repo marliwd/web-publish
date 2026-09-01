@@ -1,5 +1,12 @@
 [
   {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Marli Dunietz",
+    "section": "Education",
+    "text": "Education\nFlorida State University | PhD in Political Science | 2021 - 2026 (expected)\nUniversity of Pittsburgh | MA in Economics (ABD) | 2014 - 2019\nPrinceton University | AB in Mathematics | 2006 - 2011"
+  },
+  {
     "objectID": "classroom-experiments/speed-limit.html",
     "href": "classroom-experiments/speed-limit.html",
     "title": "The Speed Limit Game",
@@ -12,6 +19,13 @@
     "title": "2/3 of the Average",
     "section": "",
     "text": "In this classic game-theory experiment, everyone guesses a whole number between 0 and 100. The winner is whoever guesses closest to two-thirds of the average of all guesses. Think about how far you want to reason through what everyone else is thinking!\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nYour guess (a whole number, 0–100)\n\n\n\n\n\nSubmit guess\n\n\n\nThanks,  — your guess has been recorded!\n\nScreen name: \nGuess: \n\nView live results\nSubmit another response"
+  },
+  {
+    "objectID": "classroom-experiments/battle-of-sexes.html",
+    "href": "classroom-experiments/battle-of-sexes.html",
+    "title": "Battle of the Sexes",
+    "section": "",
+    "text": "You and a randomly matched partner of the other sex are deciding which event to attend together tonight: Event X or Event Y. If you both pick the same event, you get to go together — but you have different favorites. If you pick different events, you each end up going alone.\n\n\n\n\nMale picks X\nMale picks Y\n\n\n\n\nFemale picks X\nFemale 2, Male 1\nFemale 0, Male 0\n\n\nFemale picks Y\nFemale 0, Male 0\nFemale 1, Male 2\n\n\n\nEvent X is the female-preferred outcome; Event Y is the male-preferred outcome. Play as your actual sex, and pick the event you’d choose.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nYour sex\n\n Female\n Male\n\n\n\n\nYour choice\n\n Event X\n Event Y\n\n\n\n\n\nSubmit choice\n\n\n\nThanks,  — your choice has been recorded!\n\nScreen name: \nPlaying as: \nChoice: \n\nView live results\nSubmit another response"
   },
   {
     "objectID": "articles.html",
@@ -35,6 +49,13 @@
     "text": "Florida State University | PhD in Political Science | 2021 - 2026 (expected)\nUniversity of Pittsburgh | MA in Economics (ABD) | 2014 - 2019\nPrinceton University | AB in Mathematics | 2006 - 2011"
   },
   {
+    "objectID": "classroom-experiments/battle-of-sexes-results.html",
+    "href": "classroom-experiments/battle-of-sexes-results.html",
+    "title": "Battle of the Sexes — Live Results",
+    "section": "",
+    "text": "← Back to the choice form\n\n\n\n\n\n\n\nFemale (0)\n\n\n\n\nMale (0)\n\n\n\n\n\n Event X (female-preferred)\n Event Y (male-preferred)\n\n\n\n\n\n\nExpected payoffs\n\n\n–\nFemale playing X\n\n\n–\nFemale playing Y\n\n\n–\nMale playing X\n\n\n–\nMale playing Y\n\n\nExpected payoff assumes you're matched with a random player of the other sex, using the current mix of X/Y choices on the other side.\n\n\n\nLatest submissions"
+  },
+  {
     "objectID": "classroom-experiments/beauty-contest-results.html",
     "href": "classroom-experiments/beauty-contest-results.html",
     "title": "2/3 of the Average — Live Results",
@@ -53,6 +74,6 @@
     "href": "classroom-experiments.html",
     "title": "Classroom Experiments",
     "section": "",
-    "text": "Interactive activities I use in class. Each one links to a short live activity with results we can pull up and discuss together in class.\n\n2/3 of the Average — a classic game-theory guessing game about how far to reason through what everyone else is thinking.\nThe Speed Limit Game — a coordination game about matching the pace of traffic rather than the posted speed limit."
+    "text": "Interactive activities I use in class. Each one links to a short live activity with results we can pull up and discuss together in class.\n\n2/3 of the Average — a classic game-theory guessing game about how far to reason through what everyone else is thinking.\nThe Speed Limit Game — a coordination game.\nBattle of the Sexes — a twist on the classical game (credit Ariel Rubinstein)."
   }
 ]
