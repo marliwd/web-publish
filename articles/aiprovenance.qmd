@@ -5,6 +5,8 @@ description: |
 
   A registered report testing how systematic AI- and non-AI image labeling affects perceptions of content credibility.
 
+  Manuscript available on request
+
 date: "2026-04-15"
 categories: [survey experiment, generative AI, Bayesian learning, information]
 # image: "consensus.jpg"
