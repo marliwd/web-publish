@@ -1,3 +1,144 @@
+/* Site-wide link color: deep green to echo the hero photo's foliage. */
+a, a:visited {
+  color: #2f5233;
+}
+
+a:hover, a:focus {
+  color: #1f3a24;
+}
+
+/* Navbar links should stay light gray against the dark navbar rather than
+   inheriting the site-wide deep green link color, and the site name should
+   stand out in bold. */
+.navbar .nav-link,
+.navbar .navbar-brand,
+.navbar-nav .nav-link {
+  color: #d0d0d0 !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover,
+.navbar-nav .nav-link:hover {
+  color: #ffffff !important;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+/* Homepage hero banner (replaces the old full-page splash) and the
+   headshot/bio profile section below it. */
+.hero-banner {
+  background-size: cover;
+  background-position: center 55%;
+  overflow: hidden;
+  min-height: 420px;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: -3rem;
+  margin-right: -3rem;
+  width: calc(100% + 6rem);
+}
+
+body:has(.hero-banner) #quarto-document-content {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* Quarto injects an empty title-block-header before our content even when
+   title is blank; its own margin collapses through and shows up as a gap
+   above the hero banner. */
+body:has(.hero-banner) #title-block-header {
+  display: none;
+}
+
+/* Let the hero image run all the way up under the fixed navbar instead of
+   starting below the reserved nav-fixed gap. */
+body.nav-fixed:has(.hero-banner) {
+  padding-top: 0;
+}
+
+/* Translucent navbar so the banner shows through behind it. */
+#quarto-header.headroom,
+.navbar {
+  background-color: rgba(33, 37, 41, 0.9) !important;
+}
+
+/* Slimmer navbar. */
+.navbar {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+  min-height: unset;
+}
+
+.navbar .navbar-brand-container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.profile-section {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-top: -5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.profile-sidebar {
+  flex: 0 0 14em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  margin-top: -4.5rem;
+}
+
+.profile-sidebar .profile-headshot {
+  width: 14em;
+  border-radius: 0.75rem;
+  border: 4px solid #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.profile-content {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+}
+
+.profile-sidebar .cv-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  background-color: #2f5233;
+  border-color: #2f5233;
+  color: #fff;
+}
+
+.profile-sidebar .cv-btn:hover,
+.profile-sidebar .cv-btn:focus {
+  background-color: #1f3a24;
+  border-color: #1f3a24;
+  color: #fff;
+}
+
+.profile-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.profile-content {
+  flex: 1 1 28em;
+  min-width: 0;
+}
+
+.profile-content #education > h2 {
+  font-size: 1.1rem;
+}
+
 /* Collapse the two-column "Published" metadata grid into a single
    italicized line under the article description/link. */
 .quarto-title-meta {
