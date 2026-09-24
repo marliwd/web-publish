@@ -14,6 +14,20 @@
     "text": "You’re driving on a highway where the posted speed limit is 65 MPH. How fast are you actually driving? You’re better off the closer you are to the modal speed everyone else picks: go faster and you’ll be stuck behind slower drivers; go slower and you’ll get tailgated.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nYour speed (whole number MPH, 0–120)\n\n\n\n\n\nSubmit speed\n\n\n\nThanks,  — your speed has been recorded!\n\nScreen name: \nSpeed:  MPH\n\nView live results\nSubmit another response"
   },
   {
+    "objectID": "classroom-experiments/expected-value.html",
+    "href": "classroom-experiments/expected-value.html",
+    "title": "Expected Value: FSU vs. Virginia",
+    "section": "",
+    "text": "Florida State plays Virginia this week. A statistician estimates FSU has a 70% chance of winning. Here’s one way to picture “70% chance”: imagine 100 equally likely alternate versions of next week’s game. In about 70 of them, FSU wins; in about 30, Virginia wins.\nTry it below — each click simulates 100 alternate futures.\nView live results →\n\nSimulate 100 alternate futures\n\n \n\n\n\n\nNow suppose you're offered a choice:\n\nOption A: Get $5, guaranteed.\nOption B: A bet — get $8 if FSU wins, $0 if Virginia wins.\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nWhich would you choose?\n\n Option A — $5 for sure\n Option B — the bet ($8 if FSU wins, $0 if Virginia wins)\n\n\n\n\n\nSubmit choice\n\n\n\nThanks,  — your choice has been recorded!\n\nScreen name: \nChoice: \n\nView live results"
+  },
+  {
+    "objectID": "classroom-experiments/certainty-equivalent.html",
+    "href": "classroom-experiments/certainty-equivalent.html",
+    "title": "Certainty Equivalent: Two FSU Bets",
+    "section": "",
+    "text": "Florida State has two upcoming games with very different odds. For each one, you’ll tell us the smallest guaranteed dollar amount you’d take instead of a bet on the game — the amount that makes you exactly indifferent between the guarantee and the bet.\nView live results →\n\nGame 1: FSU vs. Central Arkansas\nA statistician estimates FSU has about a 99% chance of winning. Picture that as 100 equally likely alternate versions of this week's game — in about 99 of them, FSU wins; in about 1, Central Arkansas wins.\n\n\nSimulate 100 alternate futures\n\n \n\n\nConsider a bet: you get $8 if FSU wins, $0 if Central Arkansas wins. What guaranteed amount makes you indifferent between that amount for sure, or the bet?\n\n\nYour guaranteed amount (dollars, 0–8)\n\n\n\n\n\nGame 2: FSU at Louisville\nA statistician estimates FSU has about a 68% chance of winning. In about 68 of 100 equally likely alternate versions of this game, FSU wins; in about 32, Louisville wins.\n\n\nSimulate 100 alternate futures\n\n \n\n\nSame kind of bet: you get $8 if FSU wins, $0 if Louisville wins. What guaranteed amount makes you indifferent between that amount for sure, or the bet?\n\n\nYour guaranteed amount (dollars, 0–8)\n\n\n\n\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\n\nSubmit both amounts\n\n\n\nThanks,  — your amounts have been recorded!\n\nScreen name: \nCentral Arkansas amount: \nLouisville amount: \n\nView live results"
+  },
+  {
     "objectID": "classroom-experiments/beauty-contest.html",
     "href": "classroom-experiments/beauty-contest.html",
     "title": "2/3 of the Average",
@@ -63,6 +77,20 @@
     "text": "← Back to the guessing form\n\n\n\n\n0\nResponses\n\n\n–\nAverage guess\n\n\n–\n2/3 of average\n\n\n\n\n\n\n\n\n\nLatest submissions"
   },
   {
+    "objectID": "classroom-experiments/certainty-equivalent-results.html",
+    "href": "classroom-experiments/certainty-equivalent-results.html",
+    "title": "Certainty Equivalent — Live Results",
+    "section": "",
+    "text": "← Back to the guessing form\n\nEnter the class code to view results\n\n\nUnlock\n\nThat code isn't right — try again.\n\n\n\n\n\nGame 1: FSU vs. Central Arkansas true EV: $7.92\n\n\n\n0\nResponses\n\n\n–\nAverage stated amount\n\n\n\n\n\n\n\n\nLatest submissions\n\n\n\n\n\nGame 2: FSU at Louisville true EV: $5.44\n\n\n\n0\nResponses\n\n\n–\nAverage stated amount\n\n\n\n\n\n\n\n\nLatest submissions"
+  },
+  {
+    "objectID": "classroom-experiments/expected-value-results.html",
+    "href": "classroom-experiments/expected-value-results.html",
+    "title": "Expected Value — Live Results",
+    "section": "",
+    "text": "← Back to the choice form\n\nEnter the class code to view results\n\n\nUnlock\n\nThat code isn't right — try again.\n\n\n\n\n\nWhat the class chose\n\n\n\nOption A — $5 sure (0)\n\n\n\nOption B — the bet (0)\n\n\n\n\n\n\nSimulate 10,000 alternate futures\nEach simulated future: FSU wins with 70% probability. If FSU wins, the bet pays $8; otherwise it pays $0.\nRun 10,000 simulated futures\n\n\n0\nFutures simulated\n\n\n–\nFSU won this share\n\n\n–\nAverage bet payout\n\n\nCompare that average to the guaranteed $5 from Option A."
+  },
+  {
     "objectID": "classroom-experiments/speed-limit-results.html",
     "href": "classroom-experiments/speed-limit-results.html",
     "title": "Speed Limit Game — Live Results",
@@ -74,6 +102,6 @@
     "href": "classroom-experiments.html",
     "title": "Classroom Experiments",
     "section": "",
-    "text": "Interactive activities I use in class. Each one links to a short live activity with results we can pull up and discuss together in class.\n\n2/3 of the Average — a classic game-theory guessing game about how far to reason through what everyone else is thinking.\nThe Speed Limit Game — a coordination game.\nBattle of the Sexes — a twist on the classical game (credit Ariel Rubinstein)."
+    "text": "Interactive activities I use in class. Each one links to a short live activity with results we can pull up and discuss together in class.\n\n2/3 of the Average — a classic game-theory guessing game about how far to reason through what everyone else is thinking.\nThe Speed Limit Game — a coordination game.\nBattle of the Sexes — a twist on the classical game (credit Ariel Rubinstein).\nExpected Value: FSU vs. Virginia — a sure thing vs. a bet, with 10,000 simulated futures to check your intuition.\nCertainty Equivalent: Two FSU Bets — how much guaranteed money is a risky bet worth to you?"
   }
 ]
