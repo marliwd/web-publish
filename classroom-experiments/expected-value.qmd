@@ -1,0 +1,348 @@
+---
+title: "Expected Value: FSU vs. Virginia"
+---
+
+Florida State plays Virginia this week. A statistician estimates FSU has a **70% chance of winning**. Here's one way to picture "70% chance": imagine 100 equally likely alternate versions of next week's game. In about 70 of them, FSU wins; in about 30, Virginia wins.
+
+Try it below — each click simulates 100 alternate futures.
+
+[View live results →](expected-value-results.qmd)
+
+```{=html}
+<div id="ev-explainer" class="ev-explainer">
+<button type="button" id="ev-simulate-btn" class="ev-simulate-btn">Simulate 100 alternate futures</button>
+<div id="ev-grid" class="ev-grid"></div>
+<p id="ev-grid-summary" class="ev-grid-summary">&nbsp;</p>
+</div>
+
+<div id="ev-card" class="ev-card">
+
+<p class="ev-question">Now suppose you're offered a choice:</p>
+<ul class="ev-options">
+<li><strong>Option A:</strong> Get <strong>$5</strong>, guaranteed.</li>
+<li><strong>Option B:</strong> A bet — get <strong>$8</strong> if FSU wins, <strong>$0</strong> if Virginia wins.</li>
+</ul>
+
+<form id="ev-form" class="ev-form">
+<div class="ev-field">
+<label for="ev-name">Your full name</label>
+<input type="text" id="ev-name" name="ev-name" required autocomplete="name">
+</div>
+
+<div class="ev-field">
+<label for="ev-screenname">Screen name <span class="ev-hint">(shown on the in-class results)</span></label>
+<input type="text" id="ev-screenname" name="ev-screenname" required>
+</div>
+
+<div class="ev-field">
+<label>Which would you choose?</label>
+<div class="ev-radio-col">
+<label class="ev-radio"><input type="radio" name="ev-choice" value="sure" required> Option A — $5 for sure</label>
+<label class="ev-radio"><input type="radio" name="ev-choice" value="bet" required> Option B — the bet ($8 if FSU wins, $0 if Virginia wins)</label>
+</div>
+</div>
+
+<p id="ev-error" class="ev-error" hidden></p>
+
+<button type="submit" class="ev-submit">Submit choice</button>
+</form>
+
+<div id="ev-confirm" class="ev-confirm" hidden>
+<p class="ev-confirm-title">Thanks, <span id="ev-confirm-name"></span> — your choice has been recorded!</p>
+<p class="ev-confirm-detail">
+Screen name: <strong id="ev-confirm-screenname"></strong><br>
+Choice: <strong id="ev-confirm-choice"></strong>
+</p>
+<a href="expected-value-results.html" class="ev-submit ev-submit-secondary" style="display:block; text-decoration:none; text-align:center;">View live results</a>
+</div>
+
+</div>
+```
+
+<style>
+.ev-explainer {
+  max-width: 420px;
+  margin: 1.5em auto;
+  padding: 1.5em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+.ev-simulate-btn {
+  padding: 0.6em 1.1em;
+  border: none;
+  border-radius: 8px;
+  background: #782F40;
+  color: #fff;
+  font-size: 0.95em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  margin-bottom: 1em;
+}
+
+.ev-simulate-btn:hover {
+  background: #5c2432;
+}
+
+.ev-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.ev-grid-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: rgba(0,0,0,0.08);
+  transition: background 0.15s ease;
+}
+
+.ev-grid-cell.ev-cell-fsu {
+  background: #782F40;
+}
+
+.ev-grid-cell.ev-cell-uva {
+  background: #cfa87a;
+}
+
+.ev-grid-summary {
+  margin-top: 0.9em;
+  font-size: 0.9em;
+  opacity: 0.8;
+  min-height: 1.3em;
+}
+
+.ev-card {
+  max-width: 420px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.ev-question {
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.ev-options {
+  margin-bottom: 1.5em;
+  padding-left: 1.2em;
+}
+
+.ev-options li {
+  margin-bottom: 0.3em;
+}
+
+.ev-field {
+  margin-bottom: 1.1em;
+}
+
+.ev-field > label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35em;
+  font-size: 0.95em;
+}
+
+.ev-hint {
+  font-weight: 400;
+  opacity: 0.65;
+  font-size: 0.85em;
+}
+
+.ev-field input[type="text"] {
+  width: 100%;
+  padding: 0.55em 0.7em;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.ev-field input[type="text"]:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44,123,229,0.15);
+}
+
+.ev-radio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+
+.ev-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+  font-weight: 400;
+  font-size: 0.95em;
+  cursor: pointer;
+}
+
+.ev-radio input {
+  margin-top: 0.2em;
+}
+
+.ev-error {
+  color: #c0392b;
+  font-size: 0.9em;
+  margin: -0.5em 0 1em;
+}
+
+.ev-submit {
+  width: 100%;
+  padding: 0.7em;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ev-submit:hover {
+  background: #1a63c9;
+}
+
+.ev-submit-secondary {
+  background: transparent;
+  color: #2c7be5;
+  border: 1px solid #2c7be5;
+  margin-top: 0.5em;
+}
+
+.ev-submit-secondary:hover {
+  background: rgba(44,123,229,0.08);
+}
+
+.ev-confirm {
+  text-align: center;
+}
+
+.ev-confirm-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.ev-confirm-detail {
+  opacity: 0.8;
+  margin-bottom: 1.2em;
+}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
+  authDomain: "classroom-experiment---pbeauty.firebaseapp.com",
+  projectId: "classroom-experiment---pbeauty",
+  storageBucket: "classroom-experiment---pbeauty.firebasestorage.app",
+  messagingSenderId: "374038066922",
+  appId: "1:374038066922:web:f96537c4029ba45fc50993"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const FSU_WIN_PROB = 0.7;
+
+// --- Explainer grid ---
+const simulateBtn = document.getElementById("ev-simulate-btn");
+const gridEl = document.getElementById("ev-grid");
+const gridSummaryEl = document.getElementById("ev-grid-summary");
+
+const cells = [];
+for (let i = 0; i < 100; i++) {
+  const cell = document.createElement("div");
+  cell.className = "ev-grid-cell";
+  gridEl.appendChild(cell);
+  cells.push(cell);
+}
+
+simulateBtn.addEventListener("click", function () {
+  simulateBtn.disabled = true;
+  let fsuWins = 0;
+
+  cells.forEach(function (cell, idx) {
+    setTimeout(function () {
+      const isFsuWin = Math.random() < FSU_WIN_PROB;
+      cell.className = "ev-grid-cell " + (isFsuWin ? "ev-cell-fsu" : "ev-cell-uva");
+      if (isFsuWin) fsuWins++;
+
+      if (idx === cells.length - 1) {
+        gridSummaryEl.textContent = "FSU won in " + fsuWins + " out of 100 alternate futures.";
+        simulateBtn.disabled = false;
+      }
+    }, idx * 12);
+  });
+});
+
+// --- Choice form ---
+const form = document.getElementById("ev-form");
+const errorEl = document.getElementById("ev-error");
+const confirmEl = document.getElementById("ev-confirm");
+const submitBtn = form.querySelector(".ev-submit");
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  errorEl.hidden = true;
+
+  const name = document.getElementById("ev-name").value.trim();
+  const screenname = document.getElementById("ev-screenname").value.trim();
+  const choiceInput = form.querySelector('input[name="ev-choice"]:checked');
+
+  if (!name || !screenname) {
+    errorEl.textContent = "Please fill in your name and screen name.";
+    errorEl.hidden = false;
+    return;
+  }
+  if (!choiceInput) {
+    errorEl.textContent = "Please select Option A or Option B.";
+    errorEl.hidden = false;
+    return;
+  }
+
+  const choice = choiceInput.value;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting…";
+
+  try {
+    await addDoc(collection(db, "expectedValueChoices"), {
+      name: name,
+      screenname: screenname,
+      choice: choice,
+      timestamp: serverTimestamp()
+    });
+
+    document.getElementById("ev-confirm-name").textContent = name;
+    document.getElementById("ev-confirm-screenname").textContent = screenname;
+    document.getElementById("ev-confirm-choice").textContent = choice === "sure" ? "Option A — $5 for sure" : "Option B — the bet";
+
+    form.hidden = true;
+    confirmEl.hidden = false;
+  } catch (err) {
+    console.error(err);
+    errorEl.textContent = "Something went wrong submitting your choice. Please try again.";
+    errorEl.hidden = false;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit choice";
+  }
+});
+</script>

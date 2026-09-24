@@ -1,0 +1,359 @@
+---
+title: "Certainty Equivalent: Two FSU Bets"
+---
+
+Florida State has two upcoming games with very different odds. For each one, you'll tell us the smallest guaranteed dollar amount you'd take *instead of* a bet on the game — the amount that makes you exactly indifferent between the guarantee and the bet.
+
+[View live results →](certainty-equivalent-results.qmd)
+
+```{=html}
+<div id="ce-game-arkansas" class="ce-game">
+<h2 class="ce-game-title">Game 1: FSU vs. Central Arkansas</h2>
+<p>A statistician estimates FSU has about a <strong>99% chance of winning</strong>. Picture that as 100 equally likely alternate versions of this week's game — in about 99 of them, FSU wins; in about 1, Central Arkansas wins.</p>
+
+<div id="ce-explainer-arkansas" class="ce-explainer">
+<button type="button" class="ce-simulate-btn" data-target="arkansas">Simulate 100 alternate futures</button>
+<div id="ce-grid-arkansas" class="ce-grid"></div>
+<p id="ce-grid-summary-arkansas" class="ce-grid-summary">&nbsp;</p>
+</div>
+
+<p class="ce-question">Consider a bet: you get <strong>$8</strong> if FSU wins, <strong>$0</strong> if Central Arkansas wins. What guaranteed amount makes you indifferent between that amount for sure, or the bet?</p>
+
+<div class="ce-field">
+<label for="ce-amount-arkansas">Your guaranteed amount <span class="ce-hint">(dollars, 0–8)</span></label>
+<input type="number" id="ce-amount-arkansas" name="ce-amount-arkansas" min="0" max="8" step="0.01" required>
+</div>
+</div>
+
+<div id="ce-game-louisville" class="ce-game">
+<h2 class="ce-game-title">Game 2: FSU at Louisville</h2>
+<p>A statistician estimates FSU has about a <strong>68% chance of winning</strong>. In about 68 of 100 equally likely alternate versions of this game, FSU wins; in about 32, Louisville wins.</p>
+
+<div id="ce-explainer-louisville" class="ce-explainer">
+<button type="button" class="ce-simulate-btn" data-target="louisville">Simulate 100 alternate futures</button>
+<div id="ce-grid-louisville" class="ce-grid"></div>
+<p id="ce-grid-summary-louisville" class="ce-grid-summary">&nbsp;</p>
+</div>
+
+<p class="ce-question">Same kind of bet: you get <strong>$8</strong> if FSU wins, <strong>$0</strong> if Louisville wins. What guaranteed amount makes you indifferent between that amount for sure, or the bet?</p>
+
+<div class="ce-field">
+<label for="ce-amount-louisville">Your guaranteed amount <span class="ce-hint">(dollars, 0–8)</span></label>
+<input type="number" id="ce-amount-louisville" name="ce-amount-louisville" min="0" max="8" step="0.01" required>
+</div>
+</div>
+
+<div id="ce-card" class="ce-card">
+
+<form id="ce-form" class="ce-form">
+<div class="ce-field">
+<label for="ce-name">Your full name</label>
+<input type="text" id="ce-name" name="ce-name" required autocomplete="name">
+</div>
+
+<div class="ce-field">
+<label for="ce-screenname">Screen name <span class="ce-hint">(shown on the in-class results)</span></label>
+<input type="text" id="ce-screenname" name="ce-screenname" required>
+</div>
+
+<p id="ce-error" class="ce-error" hidden></p>
+
+<button type="submit" class="ce-submit">Submit both amounts</button>
+</form>
+
+<div id="ce-confirm" class="ce-confirm" hidden>
+<p class="ce-confirm-title">Thanks, <span id="ce-confirm-name"></span> — your amounts have been recorded!</p>
+<p class="ce-confirm-detail">
+Screen name: <strong id="ce-confirm-screenname"></strong><br>
+Central Arkansas amount: <strong id="ce-confirm-arkansas"></strong><br>
+Louisville amount: <strong id="ce-confirm-louisville"></strong>
+</p>
+<a href="certainty-equivalent-results.html" class="ce-submit ce-submit-secondary" style="display:block; text-decoration:none; text-align:center;">View live results</a>
+</div>
+
+</div>
+```
+
+<style>
+.ce-game {
+  max-width: 420px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.ce-game-title {
+  font-size: 1.1em;
+  margin-bottom: 0.5em;
+}
+
+.ce-explainer {
+  margin: 1.25em 0;
+  text-align: center;
+}
+
+.ce-simulate-btn {
+  padding: 0.6em 1.1em;
+  border: none;
+  border-radius: 8px;
+  background: #782F40;
+  color: #fff;
+  font-size: 0.95em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  margin-bottom: 1em;
+}
+
+.ce-simulate-btn:hover {
+  background: #5c2432;
+}
+
+.ce-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.ce-grid-cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: rgba(0,0,0,0.08);
+  transition: background 0.15s ease;
+}
+
+.ce-grid-cell.ce-cell-fsu {
+  background: #782F40;
+}
+
+.ce-grid-cell.ce-cell-opponent {
+  background: #cfa87a;
+}
+
+.ce-grid-summary {
+  margin-top: 0.9em;
+  font-size: 0.9em;
+  opacity: 0.8;
+  min-height: 1.3em;
+}
+
+.ce-question {
+  font-weight: 600;
+  margin-bottom: 1em;
+}
+
+.ce-card {
+  max-width: 420px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.ce-field {
+  margin-bottom: 1.1em;
+}
+
+.ce-field > label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35em;
+  font-size: 0.95em;
+}
+
+.ce-hint {
+  font-weight: 400;
+  opacity: 0.65;
+  font-size: 0.85em;
+}
+
+.ce-field input {
+  width: 100%;
+  padding: 0.55em 0.7em;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.ce-field input:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44,123,229,0.15);
+}
+
+.ce-error {
+  color: #c0392b;
+  font-size: 0.9em;
+  margin: -0.5em 0 1em;
+}
+
+.ce-submit {
+  width: 100%;
+  padding: 0.7em;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ce-submit:hover {
+  background: #1a63c9;
+}
+
+.ce-submit-secondary {
+  background: transparent;
+  color: #2c7be5;
+  border: 1px solid #2c7be5;
+  margin-top: 0.5em;
+}
+
+.ce-submit-secondary:hover {
+  background: rgba(44,123,229,0.08);
+}
+
+.ce-confirm {
+  text-align: center;
+}
+
+.ce-confirm-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.ce-confirm-detail {
+  opacity: 0.8;
+  margin-bottom: 1.2em;
+}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
+  authDomain: "classroom-experiment---pbeauty.firebaseapp.com",
+  projectId: "classroom-experiment---pbeauty",
+  storageBucket: "classroom-experiment---pbeauty.firebasestorage.app",
+  messagingSenderId: "374038066922",
+  appId: "1:374038066922:web:f96537c4029ba45fc50993"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const WIN_PROBS = {
+  arkansas: 0.99,
+  louisville: 0.68
+};
+
+// --- Explainer grids ---
+document.querySelectorAll(".ce-simulate-btn").forEach(function (btn) {
+  const target = btn.dataset.target;
+  const gridEl = document.getElementById("ce-grid-" + target);
+  const summaryEl = document.getElementById("ce-grid-summary-" + target);
+  const winProb = WIN_PROBS[target];
+
+  const cells = [];
+  for (let i = 0; i < 100; i++) {
+    const cell = document.createElement("div");
+    cell.className = "ce-grid-cell";
+    gridEl.appendChild(cell);
+    cells.push(cell);
+  }
+
+  btn.addEventListener("click", function () {
+    btn.disabled = true;
+    let fsuWins = 0;
+
+    cells.forEach(function (cell, idx) {
+      setTimeout(function () {
+        const isFsuWin = Math.random() < winProb;
+        cell.className = "ce-grid-cell " + (isFsuWin ? "ce-cell-fsu" : "ce-cell-opponent");
+        if (isFsuWin) fsuWins++;
+
+        if (idx === cells.length - 1) {
+          summaryEl.textContent = "FSU won in " + fsuWins + " out of 100 alternate futures.";
+          btn.disabled = false;
+        }
+      }, idx * 12);
+    });
+  });
+});
+
+// --- Choice form ---
+const form = document.getElementById("ce-form");
+const errorEl = document.getElementById("ce-error");
+const confirmEl = document.getElementById("ce-confirm");
+const submitBtn = form.querySelector(".ce-submit");
+
+function parseAmount(inputId) {
+  const raw = document.getElementById(inputId).value;
+  if (raw === "") return null;
+  const value = Number(raw);
+  if (Number.isNaN(value) || value < 0 || value > 8) return null;
+  return Math.round(value * 100) / 100;
+}
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  errorEl.hidden = true;
+
+  const name = document.getElementById("ce-name").value.trim();
+  const screenname = document.getElementById("ce-screenname").value.trim();
+  const arkansasAmount = parseAmount("ce-amount-arkansas");
+  const louisvilleAmount = parseAmount("ce-amount-louisville");
+
+  if (!name || !screenname) {
+    errorEl.textContent = "Please fill in your name and screen name.";
+    errorEl.hidden = false;
+    return;
+  }
+  if (arkansasAmount === null || louisvilleAmount === null) {
+    errorEl.textContent = "Both amounts must be numbers between $0 and $8.";
+    errorEl.hidden = false;
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting…";
+
+  try {
+    await addDoc(collection(db, "certaintyEquivalentGuesses"), {
+      name: name,
+      screenname: screenname,
+      arkansasAmount: arkansasAmount,
+      louisvilleAmount: louisvilleAmount,
+      timestamp: serverTimestamp()
+    });
+
+    document.getElementById("ce-confirm-name").textContent = name;
+    document.getElementById("ce-confirm-screenname").textContent = screenname;
+    document.getElementById("ce-confirm-arkansas").textContent = "$" + arkansasAmount.toFixed(2);
+    document.getElementById("ce-confirm-louisville").textContent = "$" + louisvilleAmount.toFixed(2);
+
+    form.hidden = true;
+    confirmEl.hidden = false;
+  } catch (err) {
+    console.error(err);
+    errorEl.textContent = "Something went wrong submitting your amounts. Please try again.";
+    errorEl.hidden = false;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit both amounts";
+  }
+});
+</script>

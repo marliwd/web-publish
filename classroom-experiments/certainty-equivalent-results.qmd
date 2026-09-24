@@ -1,0 +1,465 @@
+---
+title: "Certainty Equivalent — Live Results"
+---
+
+[← Back to the guessing form](certainty-equivalent.qmd)
+
+```{=html}
+<div id="cer-gate-card" class="cer-gate-card">
+<p class="cer-gate-label">Enter the class code to view results</p>
+<form id="cer-gate-form" class="cer-gate-form">
+<input type="password" id="cer-gate-input" class="cer-gate-input" placeholder="Code" autocomplete="off">
+<button type="submit" class="cer-submit">Unlock</button>
+</form>
+<p id="cer-gate-error" class="cer-gate-error" hidden>That code isn't right — try again.</p>
+</div>
+
+<div id="cer-content" class="cer-content" hidden>
+
+<div class="cer-card">
+<h3 class="cer-game-heading">Game 1: FSU vs. Central Arkansas <span class="cer-ev-tag">true EV: $7.92</span></h3>
+
+<div class="cer-stats">
+<div class="cer-stat">
+<span class="cer-stat-value" id="cer-count-arkansas">0</span>
+<span class="cer-stat-label">Responses</span>
+</div>
+<div class="cer-stat">
+<span class="cer-stat-value" id="cer-average-arkansas">–</span>
+<span class="cer-stat-label">Average stated amount</span>
+</div>
+</div>
+
+<div class="cer-chart-wrap">
+<div id="cer-chart-arkansas" class="cer-chart"></div>
+</div>
+
+<div>
+<h4 class="cer-list-heading">Latest submissions</h4>
+<div id="cer-list-arkansas" class="cer-list"></div>
+</div>
+</div>
+
+<div class="cer-card">
+<h3 class="cer-game-heading">Game 2: FSU at Louisville <span class="cer-ev-tag">true EV: $5.44</span></h3>
+
+<div class="cer-stats">
+<div class="cer-stat">
+<span class="cer-stat-value" id="cer-count-louisville">0</span>
+<span class="cer-stat-label">Responses</span>
+</div>
+<div class="cer-stat">
+<span class="cer-stat-value" id="cer-average-louisville">–</span>
+<span class="cer-stat-label">Average stated amount</span>
+</div>
+</div>
+
+<div class="cer-chart-wrap">
+<div id="cer-chart-louisville" class="cer-chart"></div>
+</div>
+
+<div>
+<h4 class="cer-list-heading">Latest submissions</h4>
+<div id="cer-list-louisville" class="cer-list"></div>
+</div>
+</div>
+
+<div id="cer-tooltip" class="cer-tooltip" hidden></div>
+
+</div>
+```
+
+<style>
+.cer-gate-card {
+  max-width: 360px;
+  margin: 2.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+.cer-gate-label {
+  font-weight: 600;
+  margin-bottom: 0.9em;
+}
+
+.cer-gate-form {
+  display: flex;
+  gap: 0.5em;
+}
+
+.cer-gate-input {
+  flex: 1;
+  padding: 0.55em 0.7em;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.cer-gate-input:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44,123,229,0.15);
+}
+
+.cer-gate-error {
+  color: #c0392b;
+  font-size: 0.9em;
+  margin-top: 0.8em;
+}
+
+.cer-submit {
+  padding: 0.55em 1em;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.cer-submit:hover {
+  background: #1a63c9;
+}
+
+.cer-card {
+  max-width: 900px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.cer-game-heading {
+  font-size: 1.05em;
+  font-weight: 600;
+  margin-bottom: 1em;
+}
+
+.cer-ev-tag {
+  font-weight: 400;
+  font-size: 0.8em;
+  opacity: 0.65;
+  margin-left: 0.5em;
+}
+
+.cer-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 1em;
+  margin-bottom: 1.75em;
+  flex-wrap: wrap;
+}
+
+.cer-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cer-stat-value {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #2c7be5;
+}
+
+.cer-stat-label {
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+.cer-chart-wrap {
+  position: relative;
+  margin-bottom: 1.5em;
+}
+
+.cer-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 140px;
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  padding-bottom: 2px;
+}
+
+.cer-bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 0;
+  cursor: default;
+}
+
+.cer-bar {
+  width: 100%;
+  background: #782F40;
+  border-radius: 2px 2px 0 0;
+  min-height: 2px;
+  transition: height 0.2s ease, background 0.15s ease;
+}
+
+.cer-bar-wrap:hover .cer-bar {
+  background: #5c2432;
+}
+
+.cer-bar-label {
+  font-size: 0.6em;
+  opacity: 0.55;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.cer-tooltip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: #1f2937;
+  color: #fff;
+  padding: 0.4em 0.65em;
+  border-radius: 6px;
+  font-size: 0.8em;
+  line-height: 1.4;
+  max-width: 220px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: translate(-50%, -100%);
+}
+
+.cer-list-heading {
+  font-size: 1em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.cer-list {
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 0.9em;
+}
+
+.cer-list-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35em 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.cer-list-empty {
+  opacity: 0.6;
+  font-style: italic;
+}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
+  authDomain: "classroom-experiment---pbeauty.firebaseapp.com",
+  projectId: "classroom-experiment---pbeauty",
+  storageBucket: "classroom-experiment---pbeauty.firebasestorage.app",
+  messagingSenderId: "374038066922",
+  appId: "1:374038066922:web:f96537c4029ba45fc50993"
+};
+
+const CLASS_CODE = "gonoles";
+
+// --- Passcode gate ---
+const gateCard = document.getElementById("cer-gate-card");
+const gateForm = document.getElementById("cer-gate-form");
+const gateInput = document.getElementById("cer-gate-input");
+const gateError = document.getElementById("cer-gate-error");
+const contentEl = document.getElementById("cer-content");
+
+function unlock() {
+  gateCard.hidden = true;
+  contentEl.hidden = false;
+  try {
+    sessionStorage.setItem("cer-unlocked", "1");
+  } catch (err) {
+    // sessionStorage unavailable (private browsing, etc.) — unlock still works for this view.
+  }
+}
+
+let alreadyUnlocked = false;
+try {
+  alreadyUnlocked = sessionStorage.getItem("cer-unlocked") === "1";
+} catch (err) {
+  alreadyUnlocked = false;
+}
+if (alreadyUnlocked) {
+  unlock();
+}
+
+gateForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  gateError.hidden = true;
+  if (gateInput.value.trim().toLowerCase() === CLASS_CODE) {
+    unlock();
+  } else {
+    gateError.hidden = false;
+    gateInput.value = "";
+    gateInput.focus();
+  }
+});
+
+// --- Live results ---
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const MAX_AMOUNT = 8;
+const BIN_SIZE = 0.5;
+const NUM_BINS = Math.round(MAX_AMOUNT / BIN_SIZE) + 1; // 0, 0.5, 1, ..., 8
+
+const tooltipEl = document.getElementById("cer-tooltip");
+
+function isFromToday(timestamp) {
+  if (!timestamp || typeof timestamp.toDate !== "function") return false;
+  const d = timestamp.toDate();
+  const now = new Date();
+  return d.getFullYear() === now.getFullYear() &&
+         d.getMonth() === now.getMonth() &&
+         d.getDate() === now.getDate();
+}
+
+function buildChartBars(chartEl) {
+  const bars = [];
+  for (let i = 0; i < NUM_BINS; i++) {
+    const wrap = document.createElement("div");
+    wrap.className = "cer-bar-wrap";
+
+    const bar = document.createElement("div");
+    bar.className = "cer-bar";
+    bar.style.height = "2px";
+    wrap.appendChild(bar);
+
+    const binValue = i * BIN_SIZE;
+    if (Number.isInteger(binValue)) {
+      const label = document.createElement("span");
+      label.className = "cer-bar-label";
+      label.textContent = "$" + binValue;
+      wrap.appendChild(label);
+    }
+
+    chartEl.appendChild(wrap);
+    bars.push(bar);
+  }
+  return bars;
+}
+
+function makeGamePanel(fieldName, chartElId, countElId, averageElId, listElId) {
+  const chartEl = document.getElementById(chartElId);
+  const countEl = document.getElementById(countElId);
+  const averageEl = document.getElementById(averageElId);
+  const listEl = document.getElementById(listElId);
+  const bars = buildChartBars(chartEl);
+
+  return {
+    fieldName: fieldName,
+    render: function (rows) {
+      const amounts = [];
+      rows.forEach(function (r) {
+        if (typeof r[fieldName] === "number") amounts.push(r[fieldName]);
+      });
+
+      countEl.textContent = amounts.length;
+      if (amounts.length === 0) {
+        averageEl.textContent = "–";
+      } else {
+        const average = amounts.reduce((a, b) => a + b, 0) / amounts.length;
+        averageEl.textContent = "$" + average.toFixed(2);
+      }
+
+      const bucketNames = new Array(NUM_BINS).fill(null).map(function () { return []; });
+      rows.forEach(function (r) {
+        const amount = r[fieldName];
+        if (typeof amount === "number" && amount >= 0 && amount <= MAX_AMOUNT) {
+          const binIdx = Math.min(NUM_BINS - 1, Math.round(amount / BIN_SIZE));
+          bucketNames[binIdx].push(r.screenname);
+        }
+      });
+
+      const counts = bucketNames.map(function (names) { return names.length; });
+      const maxCount = Math.max(1, ...counts);
+
+      bars.forEach(function (bar, idx) {
+        bar.style.height = Math.max(2, (counts[idx] / maxCount) * 130) + "px";
+
+        const wrap = bar.parentElement;
+        wrap.onmouseenter = null;
+        wrap.onmousemove = null;
+        wrap.onmouseleave = null;
+
+        const names = bucketNames[idx];
+        if (names.length === 0) return;
+        const binValue = (idx * BIN_SIZE).toFixed(2);
+
+        wrap.addEventListener("mouseenter", function () {
+          tooltipEl.textContent = "$" + binValue + ": " + names.join(", ");
+          tooltipEl.hidden = false;
+        });
+        wrap.addEventListener("mousemove", function (event) {
+          if (tooltipEl.hidden) return;
+          tooltipEl.style.left = event.clientX + "px";
+          tooltipEl.style.top = (event.clientY - 10) + "px";
+        });
+        wrap.addEventListener("mouseleave", function () {
+          tooltipEl.hidden = true;
+        });
+      });
+
+      listEl.replaceChildren();
+      if (rows.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "cer-list-empty";
+        empty.textContent = "No submissions yet.";
+        listEl.appendChild(empty);
+      } else {
+        rows.slice(0, 50).forEach(function (r) {
+          const amount = r[fieldName];
+          if (typeof amount !== "number") return;
+          const row = document.createElement("div");
+          row.className = "cer-list-row";
+          const name = document.createElement("span");
+          name.textContent = r.screenname;
+          const amountEl = document.createElement("span");
+          amountEl.textContent = "$" + amount.toFixed(2);
+          row.appendChild(name);
+          row.appendChild(amountEl);
+          listEl.appendChild(row);
+        });
+      }
+    }
+  };
+}
+
+const panels = [
+  makeGamePanel("arkansasAmount", "cer-chart-arkansas", "cer-count-arkansas", "cer-average-arkansas", "cer-list-arkansas"),
+  makeGamePanel("louisvilleAmount", "cer-chart-louisville", "cer-count-louisville", "cer-average-louisville", "cer-list-louisville")
+];
+
+const q = query(collection(db, "certaintyEquivalentGuesses"), orderBy("timestamp", "desc"));
+
+onSnapshot(q, function (snapshot) {
+  const rows = [];
+  snapshot.forEach(function (doc) {
+    const data = doc.data();
+    if (isFromToday(data.timestamp)) rows.push(data);
+  });
+
+  panels.forEach(function (panel) {
+    panel.render(rows);
+  });
+});
+</script>

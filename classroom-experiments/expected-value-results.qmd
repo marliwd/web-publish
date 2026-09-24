@@ -1,0 +1,417 @@
+---
+title: "Expected Value — Live Results"
+---
+
+[← Back to the choice form](expected-value.qmd)
+
+```{=html}
+<div id="evr-gate-card" class="evr-gate-card">
+<p class="evr-gate-label">Enter the class code to view results</p>
+<form id="evr-gate-form" class="evr-gate-form">
+<input type="password" id="evr-gate-input" class="evr-gate-input" placeholder="Code" autocomplete="off">
+<button type="submit" class="evr-submit">Unlock</button>
+</form>
+<p id="evr-gate-error" class="evr-gate-error" hidden>That code isn't right — try again.</p>
+</div>
+
+<div id="evr-content" class="evr-content" hidden>
+
+<div id="evr-card" class="evr-card">
+<h3 class="evr-section-heading">What the class chose</h3>
+<div class="evr-bars">
+<div class="evr-bar-group">
+<div class="evr-bar-outer"><div class="evr-bar" id="evr-bar-sure"></div></div>
+<div class="evr-bar-label">Option A — $5 sure (<span id="evr-sure-total">0</span>)</div>
+</div>
+<div class="evr-bar-group">
+<div class="evr-bar-outer"><div class="evr-bar evr-bar-bet" id="evr-bar-bet"></div></div>
+<div class="evr-bar-label">Option B — the bet (<span id="evr-bet-total">0</span>)</div>
+</div>
+</div>
+<div id="evr-tooltip" class="evr-tooltip" hidden></div>
+</div>
+
+<div id="evr-sim-card" class="evr-sim-card">
+<h3 class="evr-section-heading">Simulate 10,000 alternate futures</h3>
+<p class="evr-sim-intro">Each simulated future: FSU wins with 70% probability. If FSU wins, the bet pays $8; otherwise it pays $0.</p>
+<button type="button" id="evr-sim-btn" class="evr-sim-btn">Run 10,000 simulated futures</button>
+<div class="evr-sim-stats">
+<div class="evr-sim-stat">
+<span class="evr-sim-value" id="evr-sim-count">0</span>
+<span class="evr-sim-stat-label">Futures simulated</span>
+</div>
+<div class="evr-sim-stat">
+<span class="evr-sim-value" id="evr-sim-fsu-pct">–</span>
+<span class="evr-sim-stat-label">FSU won this share</span>
+</div>
+<div class="evr-sim-stat">
+<span class="evr-sim-value" id="evr-sim-avg">–</span>
+<span class="evr-sim-stat-label">Average bet payout</span>
+</div>
+</div>
+<p class="evr-sim-compare">Compare that average to the guaranteed <strong>$5</strong> from Option A.</p>
+</div>
+
+</div>
+```
+
+<style>
+.evr-gate-card {
+  max-width: 360px;
+  margin: 2.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+.evr-gate-label {
+  font-weight: 600;
+  margin-bottom: 0.9em;
+}
+
+.evr-gate-form {
+  display: flex;
+  gap: 0.5em;
+}
+
+.evr-gate-input {
+  flex: 1;
+  padding: 0.55em 0.7em;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.evr-gate-input:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44,123,229,0.15);
+}
+
+.evr-gate-error {
+  color: #c0392b;
+  font-size: 0.9em;
+  margin-top: 0.8em;
+}
+
+.evr-submit {
+  padding: 0.55em 1em;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.evr-submit:hover {
+  background: #1a63c9;
+}
+
+.evr-card, .evr-sim-card {
+  max-width: 700px;
+  margin: 1.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.evr-section-heading {
+  font-size: 1em;
+  font-weight: 600;
+  margin-bottom: 1em;
+}
+
+.evr-bars {
+  display: flex;
+  justify-content: center;
+  gap: 3em;
+}
+
+.evr-bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.evr-bar-outer {
+  width: 90px;
+  height: 180px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(0,0,0,0.03);
+  cursor: default;
+}
+
+.evr-bar {
+  width: 100%;
+  min-height: 2px;
+  background: #2c7be5;
+  transition: height 0.2s ease;
+}
+
+.evr-bar-bet {
+  background: #782F40;
+}
+
+.evr-bar-label {
+  margin-top: 0.6em;
+  font-weight: 600;
+  font-size: 0.85em;
+  text-align: center;
+  max-width: 120px;
+}
+
+.evr-tooltip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: #1f2937;
+  color: #fff;
+  padding: 0.4em 0.65em;
+  border-radius: 6px;
+  font-size: 0.8em;
+  line-height: 1.4;
+  max-width: 240px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: translate(-50%, -100%);
+}
+
+.evr-sim-intro {
+  font-size: 0.9em;
+  opacity: 0.75;
+  margin-bottom: 1em;
+}
+
+.evr-sim-btn {
+  padding: 0.7em 1.2em;
+  border: none;
+  border-radius: 8px;
+  background: #782F40;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  margin-bottom: 1.5em;
+}
+
+.evr-sim-btn:hover {
+  background: #5c2432;
+}
+
+.evr-sim-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.evr-sim-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 1em;
+  flex-wrap: wrap;
+  margin-bottom: 1em;
+}
+
+.evr-sim-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+}
+
+.evr-sim-value {
+  font-size: 1.6em;
+  font-weight: 700;
+  color: #2c7be5;
+}
+
+.evr-sim-stat-label {
+  font-size: 0.8em;
+  opacity: 0.7;
+  text-align: center;
+}
+
+.evr-sim-compare {
+  font-size: 0.9em;
+  opacity: 0.75;
+  text-align: center;
+  margin: 0;
+}
+</style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
+  authDomain: "classroom-experiment---pbeauty.firebaseapp.com",
+  projectId: "classroom-experiment---pbeauty",
+  storageBucket: "classroom-experiment---pbeauty.firebasestorage.app",
+  messagingSenderId: "374038066922",
+  appId: "1:374038066922:web:f96537c4029ba45fc50993"
+};
+
+const CLASS_CODE = "gonoles";
+
+// --- Passcode gate ---
+const gateCard = document.getElementById("evr-gate-card");
+const gateForm = document.getElementById("evr-gate-form");
+const gateInput = document.getElementById("evr-gate-input");
+const gateError = document.getElementById("evr-gate-error");
+const contentEl = document.getElementById("evr-content");
+
+function unlock() {
+  gateCard.hidden = true;
+  contentEl.hidden = false;
+  try {
+    sessionStorage.setItem("evr-unlocked", "1");
+  } catch (err) {
+    // sessionStorage unavailable (private browsing, etc.) — unlock still works for this view.
+  }
+}
+
+let alreadyUnlocked = false;
+try {
+  alreadyUnlocked = sessionStorage.getItem("evr-unlocked") === "1";
+} catch (err) {
+  alreadyUnlocked = false;
+}
+if (alreadyUnlocked) {
+  unlock();
+}
+
+gateForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  gateError.hidden = true;
+  if (gateInput.value.trim().toLowerCase() === CLASS_CODE) {
+    unlock();
+  } else {
+    gateError.hidden = false;
+    gateInput.value = "";
+    gateInput.focus();
+  }
+});
+
+// --- Live tally (Firestore listener starts regardless of gate state; only rendered once unlocked) ---
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const barSureEl = document.getElementById("evr-bar-sure");
+const barBetEl = document.getElementById("evr-bar-bet");
+const sureTotalEl = document.getElementById("evr-sure-total");
+const betTotalEl = document.getElementById("evr-bet-total");
+const tooltipEl = document.getElementById("evr-tooltip");
+
+function isFromToday(timestamp) {
+  if (!timestamp || typeof timestamp.toDate !== "function") return false;
+  const d = timestamp.toDate();
+  const now = new Date();
+  return d.getFullYear() === now.getFullYear() &&
+         d.getMonth() === now.getMonth() &&
+         d.getDate() === now.getDate();
+}
+
+function attachTooltip(el, label, names) {
+  el.onmouseenter = null;
+  el.onmousemove = null;
+  el.onmouseleave = null;
+  if (names.length === 0) return;
+  el.addEventListener("mouseenter", function () {
+    tooltipEl.textContent = label + ": " + names.join(", ");
+    tooltipEl.hidden = false;
+  });
+  el.addEventListener("mousemove", function (event) {
+    if (tooltipEl.hidden) return;
+    tooltipEl.style.left = event.clientX + "px";
+    tooltipEl.style.top = (event.clientY - 10) + "px";
+  });
+  el.addEventListener("mouseleave", function () {
+    tooltipEl.hidden = true;
+  });
+}
+
+const q = query(collection(db, "expectedValueChoices"), orderBy("timestamp", "desc"));
+
+onSnapshot(q, function (snapshot) {
+  const sureNames = [];
+  const betNames = [];
+
+  snapshot.forEach(function (doc) {
+    const data = doc.data();
+    if ((data.choice === "sure" || data.choice === "bet") && isFromToday(data.timestamp)) {
+      if (data.choice === "sure") sureNames.push(data.screenname);
+      else betNames.push(data.screenname);
+    }
+  });
+
+  sureTotalEl.textContent = sureNames.length;
+  betTotalEl.textContent = betNames.length;
+
+  const maxCount = Math.max(1, sureNames.length, betNames.length);
+  barSureEl.style.height = Math.max(2, (sureNames.length / maxCount) * 160) + "px";
+  barBetEl.style.height = Math.max(2, (betNames.length / maxCount) * 160) + "px";
+
+  attachTooltip(barSureEl.parentElement, "Option A", sureNames);
+  attachTooltip(barBetEl.parentElement, "Option B", betNames);
+});
+
+// --- 10,000-future Monte Carlo simulation ---
+const FSU_WIN_PROB = 0.7;
+const BET_WIN_PAYOUT = 8;
+const BET_LOSE_PAYOUT = 0;
+const TOTAL_SIMS = 10000;
+const BATCH_SIZE = 200;
+
+const simBtn = document.getElementById("evr-sim-btn");
+const simCountEl = document.getElementById("evr-sim-count");
+const simFsuPctEl = document.getElementById("evr-sim-fsu-pct");
+const simAvgEl = document.getElementById("evr-sim-avg");
+
+simBtn.addEventListener("click", function () {
+  simBtn.disabled = true;
+  simBtn.textContent = "Simulating…";
+
+  let simulated = 0;
+  let fsuWins = 0;
+  let payoutTotal = 0;
+
+  function runBatch() {
+    const batchEnd = Math.min(simulated + BATCH_SIZE, TOTAL_SIMS);
+    for (let i = simulated; i < batchEnd; i++) {
+      if (Math.random() < FSU_WIN_PROB) {
+        fsuWins++;
+        payoutTotal += BET_WIN_PAYOUT;
+      } else {
+        payoutTotal += BET_LOSE_PAYOUT;
+      }
+    }
+    simulated = batchEnd;
+
+    simCountEl.textContent = simulated.toLocaleString();
+    simFsuPctEl.textContent = ((fsuWins / simulated) * 100).toFixed(1) + "%";
+    simAvgEl.textContent = "$" + (payoutTotal / simulated).toFixed(2);
+
+    if (simulated < TOTAL_SIMS) {
+      requestAnimationFrame(runBatch);
+    } else {
+      simBtn.disabled = false;
+      simBtn.textContent = "Run again";
+    }
+  }
+
+  requestAnimationFrame(runBatch);
+});
+</script>

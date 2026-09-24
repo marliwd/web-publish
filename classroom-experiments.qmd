@@ -7,3 +7,5 @@ Interactive activities I use in class. Each one links to a short live activity w
 - [2/3 of the Average](classroom-experiments/beauty-contest.qmd) — a classic game-theory guessing game about how far to reason through what everyone else is thinking.
 - [The Speed Limit Game](classroom-experiments/speed-limit.qmd) — a coordination game.
 - [Battle of the Sexes](classroom-experiments/battle-of-sexes.qmd) — a twist on the classical game (credit Ariel Rubinstein).
+- [Expected Value: FSU vs. Virginia](classroom-experiments/expected-value.qmd) — a sure thing vs. a bet, with 10,000 simulated futures to check your intuition.
+- [Certainty Equivalent: Two FSU Bets](classroom-experiments/certainty-equivalent.qmd) — how much guaranteed money is a risky bet worth to you?
