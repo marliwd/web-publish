@@ -391,6 +391,7 @@ ul.task-list li input[type="checkbox"] {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { setUpGate } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -401,48 +402,8 @@ const firebaseConfig = {
   appId: "1:374038066922:web:f96537c4029ba45fc50993"
 };
 
-const CLASS_CODE = "gonoles";
 
-// --- Passcode gate ---
-const gateCard = document.getElementById("evr-gate-card");
-const gateForm = document.getElementById("evr-gate-form");
-const gateInput = document.getElementById("evr-gate-input");
-const gateError = document.getElementById("evr-gate-error");
-const contentEl = document.getElementById("evr-content");
-
-function unlock() {
-  gateCard.hidden = true;
-  contentEl.hidden = false;
-  try {
-    sessionStorage.setItem("evr-unlocked", "1");
-  } catch (err) {
-    // sessionStorage unavailable (private browsing, etc.) — unlock still works for this view.
-  }
-}
-
-let alreadyUnlocked = false;
-try {
-  alreadyUnlocked = sessionStorage.getItem("evr-unlocked") === "1";
-} catch (err) {
-  alreadyUnlocked = false;
-}
-if (alreadyUnlocked) {
-  unlock();
-}
-
-gateForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-  gateError.hidden = true;
-  if (gateInput.value.trim().toLowerCase() === CLASS_CODE) {
-    unlock();
-  } else {
-    gateError.hidden = false;
-    gateInput.value = "";
-    gateInput.focus();
-  }
-});
-
-// --- Live tally (Firestore listener starts regardless of gate state; only rendered once unlocked) ---
+// --- Live tally ---
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
@@ -480,29 +441,33 @@ function attachTooltip(el, label, names) {
   });
 }
 
-const q = query(collection(db, "expectedValuePublic"), orderBy("timestamp", "desc"));
+setUpGate("evr", function (code, onAllowed, onRefused) {
+  const q = query(collection(db, "classes", code, "expectedValuePublic"), orderBy("timestamp", "desc"));
 
-onSnapshot(q, function (snapshot) {
-  const sureNames = [];
-  const betNames = [];
+  onSnapshot(q, function (snapshot) {
+    onAllowed();
 
-  snapshot.forEach(function (doc) {
-    const data = doc.data();
-    if ((data.choice === "sure" || data.choice === "bet") && isFromToday(data.timestamp)) {
-      if (data.choice === "sure") sureNames.push(data.screenname);
-      else betNames.push(data.screenname);
-    }
-  });
+    const sureNames = [];
+    const betNames = [];
 
-  sureTotalEl.textContent = sureNames.length;
-  betTotalEl.textContent = betNames.length;
+    snapshot.forEach(function (doc) {
+      const data = doc.data();
+      if ((data.choice === "sure" || data.choice === "bet") && isFromToday(data.timestamp)) {
+        if (data.choice === "sure") sureNames.push(data.screenname);
+        else betNames.push(data.screenname);
+      }
+    });
 
-  const maxCount = Math.max(1, sureNames.length, betNames.length);
-  barSureEl.style.height = Math.max(2, (sureNames.length / maxCount) * 160) + "px";
-  barBetEl.style.height = Math.max(2, (betNames.length / maxCount) * 160) + "px";
+    sureTotalEl.textContent = sureNames.length;
+    betTotalEl.textContent = betNames.length;
 
-  attachTooltip(barSureEl.parentElement, "Option A", sureNames);
-  attachTooltip(barBetEl.parentElement, "Option B", betNames);
+    const maxCount = Math.max(1, sureNames.length, betNames.length);
+    barSureEl.style.height = Math.max(2, (sureNames.length / maxCount) * 160) + "px";
+    barBetEl.style.height = Math.max(2, (betNames.length / maxCount) * 160) + "px";
+
+    attachTooltip(barSureEl.parentElement, "Option A", sureNames);
+    attachTooltip(barBetEl.parentElement, "Option B", betNames);
+  }, onRefused);
 });
 
 // --- 10,000-future Monte Carlo simulation ---

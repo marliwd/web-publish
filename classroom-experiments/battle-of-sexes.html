@@ -182,6 +182,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <div class="bos-field">
+<label for="bos-classcode">Class code <span class="bos-hint">(given in class)</span></label>
+<input type="text" id="bos-classcode" name="bos-classcode" required="" autocomplete="off" autocapitalize="none">
+</div>
+
+<div class="bos-field">
 <label>Your sex</label>
 <div class="bos-radio-row">
 <label class="bos-radio"><input type="radio" name="bos-gender" value="female" required=""> Female</label>
@@ -323,6 +328,7 @@ Choice: <strong id="bos-confirm-strategy"></strong>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { cleanCode, savedCode, saveCode } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -338,6 +344,8 @@ const db = getFirestore(app);
 
 const form = document.getElementById("bos-form");
 const errorEl = document.getElementById("bos-error");
+const codeInput = document.getElementById("bos-classcode");
+codeInput.defaultValue = savedCode(); // also survives form.reset()
 const confirmEl = document.getElementById("bos-confirm");
 const resetBtn = document.getElementById("bos-reset");
 const submitBtn = form.querySelector(".bos-submit");
@@ -353,6 +361,13 @@ form.addEventListener("submit", async function (event) {
 
   if (!name || !screenname) {
     errorEl.textContent = "Please fill in your name and screen name.";
+    errorEl.hidden = false;
+    return;
+  }
+
+  const classCode = cleanCode(codeInput.value);
+  if (!classCode) {
+    errorEl.textContent = "Please enter the class code (letters, numbers and hyphens only).";
     errorEl.hidden = false;
     return;
   }
@@ -383,12 +398,15 @@ form.addEventListener("submit", async function (event) {
       timestamp: serverTimestamp()
     };
     const privateRef = doc(collection(db, "battleOfSexesGuesses"));
-    const publicRef = doc(db, "battleOfSexesPublic", privateRef.id);
+    const publicRef = doc(db, "classes", classCode, "battleOfSexesPublic", privateRef.id);
 
     const batch = writeBatch(db);
-    batch.set(privateRef, { name: name, ...publicRecord });
+    batch.set(privateRef, { name: name, classCode: classCode, ...publicRecord });
     batch.set(publicRef, publicRecord);
     await batch.commit();
+
+    saveCode(classCode);
+    codeInput.defaultValue = classCode;
 
     document.getElementById("bos-confirm-name").textContent = name;
     document.getElementById("bos-confirm-screenname").textContent = screenname;
@@ -399,7 +417,9 @@ form.addEventListener("submit", async function (event) {
     confirmEl.hidden = false;
   } catch (err) {
     console.error(err);
-    errorEl.textContent = "Something went wrong submitting your choice. Please try again.";
+    errorEl.textContent = err.code === "permission-denied"
+      ? "That class code isn't right. Check it and try again."
+      : "Something went wrong submitting your choice. Please try again.";
     errorEl.hidden = false;
   } finally {
     submitBtn.disabled = false;

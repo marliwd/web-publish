@@ -160,6 +160,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <div class="sl-field">
+<label for="sl-classcode">Class code <span class="sl-hint">(given in class)</span></label>
+<input type="text" id="sl-classcode" name="sl-classcode" required="" autocomplete="off" autocapitalize="none">
+</div>
+
+<div class="sl-field">
 <label for="sl-speed">Your speed <span class="sl-hint">(whole number MPH, 0–120)</span></label>
 <input type="number" id="sl-speed" name="sl-speed" min="0" max="120" step="1" required="">
 </div>
@@ -275,6 +280,7 @@ Speed: <strong id="sl-confirm-speed"></strong> MPH
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { cleanCode, savedCode, saveCode } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -290,6 +296,8 @@ const db = getFirestore(app);
 
 const form = document.getElementById("sl-form");
 const errorEl = document.getElementById("sl-error");
+const codeInput = document.getElementById("sl-classcode");
+codeInput.defaultValue = savedCode(); // also survives form.reset()
 const confirmEl = document.getElementById("sl-confirm");
 const resetBtn = document.getElementById("sl-reset");
 const submitBtn = form.querySelector(".sl-submit");
@@ -305,6 +313,13 @@ form.addEventListener("submit", async function (event) {
 
   if (!name || !screenname) {
     errorEl.textContent = "Please fill in your name and screen name.";
+    errorEl.hidden = false;
+    return;
+  }
+
+  const classCode = cleanCode(codeInput.value);
+  if (!classCode) {
+    errorEl.textContent = "Please enter the class code (letters, numbers and hyphens only).";
     errorEl.hidden = false;
     return;
   }
@@ -326,12 +341,15 @@ form.addEventListener("submit", async function (event) {
       timestamp: serverTimestamp()
     };
     const privateRef = doc(collection(db, "speedLimitGuesses"));
-    const publicRef = doc(db, "speedLimitPublic", privateRef.id);
+    const publicRef = doc(db, "classes", classCode, "speedLimitPublic", privateRef.id);
 
     const batch = writeBatch(db);
-    batch.set(privateRef, { name: name, ...publicRecord });
+    batch.set(privateRef, { name: name, classCode: classCode, ...publicRecord });
     batch.set(publicRef, publicRecord);
     await batch.commit();
+
+    saveCode(classCode);
+    codeInput.defaultValue = classCode;
 
     document.getElementById("sl-confirm-name").textContent = name;
     document.getElementById("sl-confirm-screenname").textContent = screenname;
@@ -341,7 +359,9 @@ form.addEventListener("submit", async function (event) {
     confirmEl.hidden = false;
   } catch (err) {
     console.error(err);
-    errorEl.textContent = "Something went wrong submitting your speed. Please try again.";
+    errorEl.textContent = err.code === "permission-denied"
+      ? "That class code isn't right. Check it and try again."
+      : "Something went wrong submitting your speed. Please try again.";
     errorEl.hidden = false;
   } finally {
     submitBtn.disabled = false;

@@ -145,6 +145,17 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><a href="../classroom-experiments/beauty-contest.html">← Back to the guessing form</a></p>
+<div id="rc-gate-card" class="rc-gate-card">
+<p class="rc-gate-label">Enter the class code to view results</p>
+<form id="rc-gate-form" class="rc-gate-form">
+<input type="password" id="rc-gate-input" class="rc-gate-input" placeholder="Code" autocomplete="off">
+<button type="submit" class="rc-submit">Unlock</button>
+</form>
+<p id="rc-gate-error" class="rc-gate-error" hidden="">That code isn't right — try again.</p>
+</div>
+
+<div id="rc-content" class="rc-content" hidden="">
+
 <div id="rc-card" class="rc-card">
 
 <div class="rc-stats">
@@ -173,7 +184,67 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 </div>
+
+</div>
 <style>
+.rc-gate-card {
+  max-width: 360px;
+  margin: 2.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+.rc-gate-label {
+  font-weight: 600;
+  margin-bottom: 0.9em;
+}
+
+.rc-gate-form {
+  display: flex;
+  gap: 0.5em;
+}
+
+.rc-gate-input {
+  flex: 1;
+  padding: 0.55em 0.7em;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.rc-gate-input:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44,123,229,0.15);
+}
+
+.rc-gate-error {
+  color: #c0392b;
+  font-size: 0.9em;
+  margin-top: 0.8em;
+}
+
+.rc-submit {
+  padding: 0.55em 1em;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.rc-submit:hover {
+  background: #1a63c9;
+}
+
 .rc-card {
   max-width: 900px;
   margin: 1.5em auto;
@@ -295,6 +366,7 @@ ul.task-list li input[type="checkbox"] {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { setUpGate } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -364,64 +436,68 @@ function isFromToday(timestamp) {
          d.getDate() === now.getDate();
 }
 
-const q = query(collection(db, "beautyContestPublic"), orderBy("timestamp", "desc"));
+setUpGate("rc", function (code, onAllowed, onRefused) {
+  const q = query(collection(db, "classes", code, "beautyContestPublic"), orderBy("timestamp", "desc"));
 
-onSnapshot(q, function (snapshot) {
-  const guesses = [];
-  const rows = [];
+  onSnapshot(q, function (snapshot) {
+    onAllowed();
 
-  snapshot.forEach(function (doc) {
-    const data = doc.data();
-    if (typeof data.guess === "number" && isFromToday(data.timestamp)) {
-      guesses.push(data.guess);
-      rows.push(data);
-    }
-  });
+    const guesses = [];
+    const rows = [];
 
-  countEl.textContent = guesses.length;
-
-  if (guesses.length === 0) {
-    averageEl.textContent = "–";
-    targetEl.textContent = "–";
-  } else {
-    const average = guesses.reduce((a, b) => a + b, 0) / guesses.length;
-    averageEl.textContent = average.toFixed(1);
-    targetEl.textContent = (average * 2 / 3).toFixed(1);
-  }
-
-  bucketNames = new Array(MAX_GUESS + 1).fill(null).map(function () { return []; });
-  rows.forEach(function (r) {
-    if (Number.isInteger(r.guess) && r.guess >= 0 && r.guess <= MAX_GUESS) {
-      bucketNames[r.guess].push(r.screenname);
-    }
-  });
-
-  const counts = bucketNames.map(function (names) { return names.length; });
-  const maxCount = Math.max(1, ...counts);
-
-  bars.forEach(function (bar, idx) {
-    bar.style.height = Math.max(2, (counts[idx] / maxCount) * 150) + "px";
-  });
-
-  listEl.replaceChildren();
-  if (rows.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "rc-list-empty";
-    empty.textContent = "No submissions yet.";
-    listEl.appendChild(empty);
-  } else {
-    rows.slice(0, 50).forEach(function (r) {
-      const row = document.createElement("div");
-      row.className = "rc-list-row";
-      const name = document.createElement("span");
-      name.textContent = r.screenname;
-      const guess = document.createElement("span");
-      guess.textContent = r.guess;
-      row.appendChild(name);
-      row.appendChild(guess);
-      listEl.appendChild(row);
+    snapshot.forEach(function (doc) {
+      const data = doc.data();
+      if (typeof data.guess === "number" && isFromToday(data.timestamp)) {
+        guesses.push(data.guess);
+        rows.push(data);
+      }
     });
-  }
+
+    countEl.textContent = guesses.length;
+
+    if (guesses.length === 0) {
+      averageEl.textContent = "–";
+      targetEl.textContent = "–";
+    } else {
+      const average = guesses.reduce((a, b) => a + b, 0) / guesses.length;
+      averageEl.textContent = average.toFixed(1);
+      targetEl.textContent = (average * 2 / 3).toFixed(1);
+    }
+
+    bucketNames = new Array(MAX_GUESS + 1).fill(null).map(function () { return []; });
+    rows.forEach(function (r) {
+      if (Number.isInteger(r.guess) && r.guess >= 0 && r.guess <= MAX_GUESS) {
+        bucketNames[r.guess].push(r.screenname);
+      }
+    });
+
+    const counts = bucketNames.map(function (names) { return names.length; });
+    const maxCount = Math.max(1, ...counts);
+
+    bars.forEach(function (bar, idx) {
+      bar.style.height = Math.max(2, (counts[idx] / maxCount) * 150) + "px";
+    });
+
+    listEl.replaceChildren();
+    if (rows.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "rc-list-empty";
+      empty.textContent = "No submissions yet.";
+      listEl.appendChild(empty);
+    } else {
+      rows.slice(0, 50).forEach(function (r) {
+        const row = document.createElement("div");
+        row.className = "rc-list-row";
+        const name = document.createElement("span");
+        name.textContent = r.screenname;
+        const guess = document.createElement("span");
+        guess.textContent = r.guess;
+        row.appendChild(name);
+        row.appendChild(guess);
+        listEl.appendChild(row);
+      });
+    }
+  }, onRefused);
 });
 </script>
 

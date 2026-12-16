@@ -160,6 +160,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <div class="bc-field">
+<label for="bc-classcode">Class code <span class="bc-hint">(given in class)</span></label>
+<input type="text" id="bc-classcode" name="bc-classcode" required="" autocomplete="off" autocapitalize="none">
+</div>
+
+<div class="bc-field">
 <label for="bc-guess">Your guess <span class="bc-hint">(a whole number, 0–100)</span></label>
 <input type="number" id="bc-guess" name="bc-guess" min="0" max="100" step="1" required="">
 </div>
@@ -275,6 +280,7 @@ Guess: <strong id="bc-confirm-guess"></strong>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { cleanCode, savedCode, saveCode } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -290,6 +296,8 @@ const db = getFirestore(app);
 
 const form = document.getElementById("beauty-contest-form");
 const errorEl = document.getElementById("bc-error");
+const codeInput = document.getElementById("bc-classcode");
+codeInput.defaultValue = savedCode(); // also survives form.reset()
 const confirmEl = document.getElementById("beauty-contest-confirm");
 const resetBtn = document.getElementById("bc-reset");
 const submitBtn = form.querySelector(".bc-submit");
@@ -305,6 +313,13 @@ form.addEventListener("submit", async function (event) {
 
   if (!name || !screenname) {
     errorEl.textContent = "Please fill in your name and screen name.";
+    errorEl.hidden = false;
+    return;
+  }
+
+  const classCode = cleanCode(codeInput.value);
+  if (!classCode) {
+    errorEl.textContent = "Please enter the class code (letters, numbers and hyphens only).";
     errorEl.hidden = false;
     return;
   }
@@ -326,12 +341,15 @@ form.addEventListener("submit", async function (event) {
       timestamp: serverTimestamp()
     };
     const privateRef = doc(collection(db, "beautyContestGuesses"));
-    const publicRef = doc(db, "beautyContestPublic", privateRef.id);
+    const publicRef = doc(db, "classes", classCode, "beautyContestPublic", privateRef.id);
 
     const batch = writeBatch(db);
-    batch.set(privateRef, { name: name, ...publicRecord });
+    batch.set(privateRef, { name: name, classCode: classCode, ...publicRecord });
     batch.set(publicRef, publicRecord);
     await batch.commit();
+
+    saveCode(classCode);
+    codeInput.defaultValue = classCode;
 
     document.getElementById("bc-confirm-name").textContent = name;
     document.getElementById("bc-confirm-screenname").textContent = screenname;
@@ -341,7 +359,9 @@ form.addEventListener("submit", async function (event) {
     confirmEl.hidden = false;
   } catch (err) {
     console.error(err);
-    errorEl.textContent = "Something went wrong submitting your guess. Please try again.";
+    errorEl.textContent = err.code === "permission-denied"
+      ? "That class code isn't right. Check it and try again."
+      : "Something went wrong submitting your guess. Please try again.";
     errorEl.hidden = false;
   } finally {
     submitBtn.disabled = false;

@@ -11,49 +11,49 @@
     "href": "classroom-experiments/speed-limit.html",
     "title": "The Speed Limit Game",
     "section": "",
-    "text": "You’re driving on a highway where the posted speed limit is 65 MPH. How fast are you actually driving? You’re better off the closer you are to the modal speed everyone else picks: go faster and you’ll be stuck behind slower drivers; go slower and you’ll get tailgated.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nYour speed (whole number MPH, 0–120)\n\n\n\n\n\nSubmit speed\n\n\n\nThanks,  — your speed has been recorded!\n\nScreen name: \nSpeed:  MPH\n\nView live results\nSubmit another response"
+    "text": "You’re driving on a highway where the posted speed limit is 65 MPH. How fast are you actually driving? You’re better off the closer you are to the modal speed everyone else picks: go faster and you’ll be stuck behind slower drivers; go slower and you’ll get tailgated.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nClass code (given in class)\n\n\n\n\nYour speed (whole number MPH, 0–120)\n\n\n\n\n\nSubmit speed\n\n\n\nThanks,  — your speed has been recorded!\n\nScreen name: \nSpeed:  MPH\n\nView live results\nSubmit another response"
   },
   {
     "objectID": "classroom-experiments/hide-the-pea.html",
     "href": "classroom-experiments/hide-the-pea.html",
     "title": "Hide the Pea (no randomizer allowed)",
     "section": "",
-    "text": "You’ll do two things:\n\nHide a pea under one of three cups — Cup A, Cup B, or Cup C. Someone else will try to guess where it is. You win $1 if they guess wrong; you get $0 if they find it.\nGuess where someone else hid their pea. You win $1 if you guess right; $0 if you guess wrong.\n\nRule for this version: you may not flip a coin, roll a die, or use any other randomizing device to decide where to hide your pea. Just pick.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nWhere do you hide your pea? (no randomizer)\n\n Cup A\n Cup B\n Cup C\n\n\n\n\nWhere do you guess someone else hid theirs?\n\n Cup A\n Cup B\n Cup C\n\n\n\n\n\nSubmit\n\n\n\nThanks,  — your choices have been recorded!\n\nScreen name: \nYou hid your pea under: \nYour guess: \n\nView live results"
+    "text": "You’ll do two things:\n\nHide a pea under one of three cups — Cup A, Cup B, or Cup C. Someone else will try to guess where it is. You win $1 if they guess wrong; you get $0 if they find it.\nGuess where someone else hid their pea. You win $1 if you guess right; $0 if you guess wrong.\n\nRule for this version: you may not flip a coin, roll a die, or use any other randomizing device to decide where to hide your pea. Just pick.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nClass code (given in class)\n\n\n\n\nWhere do you hide your pea? (no randomizer)\n\n Cup A\n Cup B\n Cup C\n\n\n\n\nWhere do you guess someone else hid theirs?\n\n Cup A\n Cup B\n Cup C\n\n\n\n\n\nSubmit\n\n\n\nThanks,  — your choices have been recorded!\n\nScreen name: \nYou hid your pea under: \nYour guess: \n\nView live results"
   },
   {
     "objectID": "classroom-experiments/hide-the-pea-randomizer.html",
     "href": "classroom-experiments/hide-the-pea-randomizer.html",
     "title": "Hide the Pea (randomizer allowed)",
     "section": "",
-    "text": "You’ll do two things:\n\nHide a pea under one of three cups — Cup A, Cup B, or Cup C. Someone else will try to guess where it is. You win $1 if they guess wrong; you get $0 if they find it.\nGuess where someone else hid their pea. You win $1 if you guess right; $0 if you guess wrong.\n\nRule for this version: you must use the random draw below to decide where to hide your pea. Whatever it lands on is your hiding choice.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nDraw at random to decide where to hide your pea\nDraw randomly\n \n\n\n\n\nWhere do you guess someone else hid theirs?\n\n Cup A\n Cup B\n Cup C\n\n\n\n\n\nSubmit\n\n\n\nThanks,  — your choices have been recorded!\n\nScreen name: \nThe random draw sent your pea to: \nYour guess: \n\nView live results"
+    "text": "You’ll do two things:\n\nHide a pea under one of three cups — Cup A, Cup B, or Cup C. Someone else will try to guess where it is. You win $1 if they guess wrong; you get $0 if they find it.\nGuess where someone else hid their pea. You win $1 if you guess right; $0 if you guess wrong.\n\nRule for this version: you must use the random draw below to decide where to hide your pea. Whatever it lands on is your hiding choice.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nClass code (given in class)\n\n\n\n\nDraw at random to decide where to hide your pea\nDraw randomly\n \n\n\n\n\nWhere do you guess someone else hid theirs?\n\n Cup A\n Cup B\n Cup C\n\n\n\n\n\nSubmit\n\n\n\nThanks,  — your choices have been recorded!\n\nScreen name: \nThe random draw sent your pea to: \nYour guess: \n\nView live results"
   },
   {
     "objectID": "classroom-experiments/expected-value.html",
     "href": "classroom-experiments/expected-value.html",
     "title": "Expected Value: FSU vs. Virginia",
     "section": "",
-    "text": "Florida State plays Virginia this week. A statistician estimates FSU has a 70% chance of winning. Here’s one way to picture “70% chance”: imagine 100 equally likely alternate versions of next week’s game. In about 70 of them, FSU wins; in about 30, Virginia wins.\nTry it below — each click simulates 100 alternate futures.\nView live results →\n\nSimulate 100 alternate futures\n\n \n\n\n\n\nNow suppose you're offered a choice:\n\nOption A: Get $5, guaranteed.\nOption B: A bet — get $8 if FSU wins, $0 if Virginia wins.\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nWhich would you choose?\n\n Option A — $5 for sure\n Option B — the bet ($8 if FSU wins, $0 if Virginia wins)\n\n\n\n\n\nSubmit choice\n\n\n\nThanks,  — your choice has been recorded!\n\nScreen name: \nChoice: \n\nView live results"
+    "text": "Florida State plays Virginia this week. A statistician estimates FSU has a 70% chance of winning. Here’s one way to picture “70% chance”: imagine 100 equally likely alternate versions of next week’s game. In about 70 of them, FSU wins; in about 30, Virginia wins.\nTry it below — each click simulates 100 alternate futures.\nView live results →\n\nSimulate 100 alternate futures\n\n \n\n\n\n\nNow suppose you're offered a choice:\n\nOption A: Get $5, guaranteed.\nOption B: A bet — get $8 if FSU wins, $0 if Virginia wins.\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nClass code (given in class)\n\n\n\n\nWhich would you choose?\n\n Option A — $5 for sure\n Option B — the bet ($8 if FSU wins, $0 if Virginia wins)\n\n\n\n\n\nSubmit choice\n\n\n\nThanks,  — your choice has been recorded!\n\nScreen name: \nChoice: \n\nView live results"
   },
   {
     "objectID": "classroom-experiments/certainty-equivalent.html",
     "href": "classroom-experiments/certainty-equivalent.html",
     "title": "Certainty Equivalent: Two FSU Bets",
     "section": "",
-    "text": "Florida State has two upcoming games with very different odds. For each one, you’ll tell us the smallest guaranteed dollar amount you’d take instead of a bet on the game — the amount that makes you exactly indifferent between the guarantee and the bet.\nView live results →\n\nGame 1: FSU vs. Central Arkansas\nA statistician estimates FSU has about a 99% chance of winning. Picture that as 100 equally likely alternate versions of this week's game — in about 99 of them, FSU wins; in about 1, Central Arkansas wins.\n\n\nSimulate 100 alternate futures\n\n \n\n\nConsider a bet: you get $8 if FSU wins, $0 if Central Arkansas wins. What guaranteed amount makes you indifferent between that amount for sure, or the bet?\n\n\nYour guaranteed amount (dollars, 0–8)\n\n\n\n\n\nGame 2: FSU at Louisville\nA statistician estimates FSU has about a 68% chance of winning. In about 68 of 100 equally likely alternate versions of this game, FSU wins; in about 32, Louisville wins.\n\n\nSimulate 100 alternate futures\n\n \n\n\nSame kind of bet: you get $8 if FSU wins, $0 if Louisville wins. What guaranteed amount makes you indifferent between that amount for sure, or the bet?\n\n\nYour guaranteed amount (dollars, 0–8)\n\n\n\n\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\n\nSubmit both amounts\n\n\n\nThanks,  — your amounts have been recorded!\n\nScreen name: \nCentral Arkansas amount: \nLouisville amount: \n\nView live results"
+    "text": "Florida State has two upcoming games with very different odds. For each one, you’ll tell us the smallest guaranteed dollar amount you’d take instead of a bet on the game — the amount that makes you exactly indifferent between the guarantee and the bet.\nView live results →\n\nGame 1: FSU vs. Central Arkansas\nA statistician estimates FSU has about a 99% chance of winning. Picture that as 100 equally likely alternate versions of this week's game — in about 99 of them, FSU wins; in about 1, Central Arkansas wins.\n\n\nSimulate 100 alternate futures\n\n \n\n\nConsider a bet: you get $8 if FSU wins, $0 if Central Arkansas wins. What guaranteed amount makes you indifferent between that amount for sure, or the bet?\n\n\nYour guaranteed amount (dollars, 0–8)\n\n\n\n\n\nGame 2: FSU at Louisville\nA statistician estimates FSU has about a 68% chance of winning. In about 68 of 100 equally likely alternate versions of this game, FSU wins; in about 32, Louisville wins.\n\n\nSimulate 100 alternate futures\n\n \n\n\nSame kind of bet: you get $8 if FSU wins, $0 if Louisville wins. What guaranteed amount makes you indifferent between that amount for sure, or the bet?\n\n\nYour guaranteed amount (dollars, 0–8)\n\n\n\n\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nClass code (given in class)\n\n\n\n\n\nSubmit both amounts\n\n\n\nThanks,  — your amounts have been recorded!\n\nScreen name: \nCentral Arkansas amount: \nLouisville amount: \n\nView live results"
   },
   {
     "objectID": "classroom-experiments/beauty-contest.html",
     "href": "classroom-experiments/beauty-contest.html",
     "title": "2/3 of the Average",
     "section": "",
-    "text": "In this classic game-theory experiment, everyone guesses a whole number between 0 and 100. The winner is whoever guesses closest to two-thirds of the average of all guesses. Think about how far you want to reason through what everyone else is thinking!\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nYour guess (a whole number, 0–100)\n\n\n\n\n\nSubmit guess\n\n\n\nThanks,  — your guess has been recorded!\n\nScreen name: \nGuess: \n\nView live results\nSubmit another response"
+    "text": "In this classic game-theory experiment, everyone guesses a whole number between 0 and 100. The winner is whoever guesses closest to two-thirds of the average of all guesses. Think about how far you want to reason through what everyone else is thinking!\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nClass code (given in class)\n\n\n\n\nYour guess (a whole number, 0–100)\n\n\n\n\n\nSubmit guess\n\n\n\nThanks,  — your guess has been recorded!\n\nScreen name: \nGuess: \n\nView live results\nSubmit another response"
   },
   {
     "objectID": "classroom-experiments/battle-of-sexes.html",
     "href": "classroom-experiments/battle-of-sexes.html",
     "title": "Battle of the Sexes",
     "section": "",
-    "text": "You and a randomly matched partner of the other sex are deciding which event to attend together tonight: Event X or Event Y. If you both pick the same event, you get to go together — but you have different favorites. If you pick different events, you each end up going alone.\n\n\n\n\nMale picks X\nMale picks Y\n\n\n\n\nFemale picks X\nFemale 2, Male 1\nFemale 0, Male 0\n\n\nFemale picks Y\nFemale 0, Male 0\nFemale 1, Male 2\n\n\n\nEvent X is the female-preferred outcome; Event Y is the male-preferred outcome. Play as your actual sex, and pick the event you’d choose.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nYour sex\n\n Female\n Male\n\n\n\n\nYour choice\n\n Event X\n Event Y\n\n\n\n\n\nSubmit choice\n\n\n\nThanks,  — your choice has been recorded!\n\nScreen name: \nPlaying as: \nChoice: \n\nView live results\nSubmit another response"
+    "text": "You and a randomly matched partner of the other sex are deciding which event to attend together tonight: Event X or Event Y. If you both pick the same event, you get to go together — but you have different favorites. If you pick different events, you each end up going alone.\n\n\n\n\nMale picks X\nMale picks Y\n\n\n\n\nFemale picks X\nFemale 2, Male 1\nFemale 0, Male 0\n\n\nFemale picks Y\nFemale 0, Male 0\nFemale 1, Male 2\n\n\n\nEvent X is the female-preferred outcome; Event Y is the male-preferred outcome. Play as your actual sex, and pick the event you’d choose.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nClass code (given in class)\n\n\n\n\nYour sex\n\n Female\n Male\n\n\n\n\nYour choice\n\n Event X\n Event Y\n\n\n\n\n\nSubmit choice\n\n\n\nThanks,  — your choice has been recorded!\n\nScreen name: \nPlaying as: \nChoice: \n\nView live results\nSubmit another response"
   },
   {
     "objectID": "articles.html",
@@ -81,14 +81,14 @@
     "href": "classroom-experiments/battle-of-sexes-results.html",
     "title": "Battle of the Sexes — Live Results",
     "section": "",
-    "text": "← Back to the choice form\n\n\n\n\n\n\n\nFemale (0)\n\n\n\n\nMale (0)\n\n\n\n\n\n Event X (female-preferred)\n Event Y (male-preferred)\n\n\n\n\n\n\nExpected payoffs\n\n\n–\nFemale playing X\n\n\n–\nFemale playing Y\n\n\n–\nMale playing X\n\n\n–\nMale playing Y\n\n\nExpected payoff assumes you're matched with a random player of the other sex, using the current mix of X/Y choices on the other side.\n\n\n\nLatest submissions"
+    "text": "← Back to the choice form\n\nEnter the class code to view results\n\n\nUnlock\n\nThat code isn't right — try again.\n\n\n\n\n\n\n\n\n\n\n\nFemale (0)\n\n\n\n\nMale (0)\n\n\n\n\n\n Event X (female-preferred)\n Event Y (male-preferred)\n\n\n\n\n\n\nExpected payoffs\n\n\n–\nFemale playing X\n\n\n–\nFemale playing Y\n\n\n–\nMale playing X\n\n\n–\nMale playing Y\n\n\nExpected payoff assumes you're matched with a random player of the other sex, using the current mix of X/Y choices on the other side.\n\n\n\nLatest submissions"
   },
   {
     "objectID": "classroom-experiments/beauty-contest-results.html",
     "href": "classroom-experiments/beauty-contest-results.html",
     "title": "2/3 of the Average — Live Results",
     "section": "",
-    "text": "← Back to the guessing form\n\n\n\n\n0\nResponses\n\n\n–\nAverage guess\n\n\n–\n2/3 of average\n\n\n\n\n\n\n\n\n\nLatest submissions"
+    "text": "← Back to the guessing form\n\nEnter the class code to view results\n\n\nUnlock\n\nThat code isn't right — try again.\n\n\n\n\n\n\n\n\n0\nResponses\n\n\n–\nAverage guess\n\n\n–\n2/3 of average\n\n\n\n\n\n\n\n\n\nLatest submissions"
   },
   {
     "objectID": "classroom-experiments/certainty-equivalent-results.html",
@@ -123,7 +123,7 @@
     "href": "classroom-experiments/speed-limit-results.html",
     "title": "Speed Limit Game — Live Results",
     "section": "",
-    "text": "← Back to the guessing form\n\n\n\n\n0\nResponses\n\n\n–\nAverage speed\n\n\n–\nModal speed (best target)\n\n\n\n\n\n\n\n\n\nLatest submissions"
+    "text": "← Back to the guessing form\n\nEnter the class code to view results\n\n\nUnlock\n\nThat code isn't right — try again.\n\n\n\n\n\n\n\n\n0\nResponses\n\n\n–\nAverage speed\n\n\n–\nModal speed (best target)\n\n\n\n\n\n\n\n\n\nLatest submissions"
   },
   {
     "objectID": "classroom-experiments.html",

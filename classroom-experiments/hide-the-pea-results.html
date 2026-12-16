@@ -392,6 +392,7 @@ ul.task-list li input[type="checkbox"] {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { setUpGate } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -402,47 +403,7 @@ const firebaseConfig = {
   appId: "1:374038066922:web:f96537c4029ba45fc50993"
 };
 
-const CLASS_CODE = "gonoles";
 const CUPS = ["A", "B", "C"];
-
-// --- Passcode gate ---
-const gateCard = document.getElementById("hpr-gate-card");
-const gateForm = document.getElementById("hpr-gate-form");
-const gateInput = document.getElementById("hpr-gate-input");
-const gateError = document.getElementById("hpr-gate-error");
-const contentEl = document.getElementById("hpr-content");
-
-function unlock() {
-  gateCard.hidden = true;
-  contentEl.hidden = false;
-  try {
-    sessionStorage.setItem("hpr-unlocked", "1");
-  } catch (err) {
-    // sessionStorage unavailable (private browsing, etc.) — unlock still works for this view.
-  }
-}
-
-let alreadyUnlocked = false;
-try {
-  alreadyUnlocked = sessionStorage.getItem("hpr-unlocked") === "1";
-} catch (err) {
-  alreadyUnlocked = false;
-}
-if (alreadyUnlocked) {
-  unlock();
-}
-
-gateForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-  gateError.hidden = true;
-  if (gateInput.value.trim().toLowerCase() === CLASS_CODE) {
-    unlock();
-  } else {
-    gateError.hidden = false;
-    gateInput.value = "";
-    gateInput.focus();
-  }
-});
 
 // --- Live results ---
 const app = initializeApp(firebaseConfig);
@@ -547,66 +508,70 @@ function renderPayoffList(listEl, prefix, valuesByCup) {
   });
 }
 
-const q = query(collection(db, "hidePeaNoRandomPublic"), orderBy("timestamp", "desc"));
+setUpGate("hpr", function (code, onAllowed, onRefused) {
+  const q = query(collection(db, "classes", code, "hidePeaNoRandomPublic"), orderBy("timestamp", "desc"));
 
-onSnapshot(q, function (snapshot) {
-  const hideNames = { A: [], B: [], C: [] };
-  const guessNames = { A: [], B: [], C: [] };
-  const rows = [];
+  onSnapshot(q, function (snapshot) {
+    onAllowed();
 
-  snapshot.forEach(function (doc) {
-    const data = doc.data();
-    if (
-      CUPS.includes(data.hideChoice) &&
-      CUPS.includes(data.guessChoice) &&
-      isFromToday(data.timestamp)
-    ) {
-      rows.push(data);
-      hideNames[data.hideChoice].push(data.screenname);
-      guessNames[data.guessChoice].push(data.screenname);
-    }
-  });
+    const hideNames = { A: [], B: [], C: [] };
+    const guessNames = { A: [], B: [], C: [] };
+    const rows = [];
 
-  renderBars(hideBars, hideNames);
-  renderBars(guessBars, guessNames);
-
-  const totalHides = CUPS.reduce(function (sum, cup) { return sum + hideNames[cup].length; }, 0);
-  const totalGuesses = CUPS.reduce(function (sum, cup) { return sum + guessNames[cup].length; }, 0);
-
-  // If you hid under cup X: you earn $1 unless a random guesser guessed X.
-  const hidePayoffByCup = {};
-  CUPS.forEach(function (cup) {
-    hidePayoffByCup[cup] = totalGuesses === 0 ? null : 1 - (guessNames[cup].length / totalGuesses);
-  });
-
-  // If you guessed cup X: you earn $1 if a random hider hid under X.
-  const guessPayoffByCup = {};
-  CUPS.forEach(function (cup) {
-    guessPayoffByCup[cup] = totalHides === 0 ? null : hideNames[cup].length / totalHides;
-  });
-
-  renderPayoffList(payoffHideListEl, "Cup", hidePayoffByCup);
-  renderPayoffList(payoffGuessListEl, "Cup", guessPayoffByCup);
-
-  listEl.replaceChildren();
-  if (rows.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "hpr-list-empty";
-    empty.textContent = "No submissions yet.";
-    listEl.appendChild(empty);
-  } else {
-    rows.slice(0, 50).forEach(function (r) {
-      const row = document.createElement("div");
-      row.className = "hpr-list-row";
-      const name = document.createElement("span");
-      name.textContent = r.screenname;
-      const choices = document.createElement("span");
-      choices.textContent = "Hid: " + r.hideChoice + " · Guessed: " + r.guessChoice;
-      row.appendChild(name);
-      row.appendChild(choices);
-      listEl.appendChild(row);
+    snapshot.forEach(function (doc) {
+      const data = doc.data();
+      if (
+        CUPS.includes(data.hideChoice) &&
+        CUPS.includes(data.guessChoice) &&
+        isFromToday(data.timestamp)
+      ) {
+        rows.push(data);
+        hideNames[data.hideChoice].push(data.screenname);
+        guessNames[data.guessChoice].push(data.screenname);
+      }
     });
-  }
+
+    renderBars(hideBars, hideNames);
+    renderBars(guessBars, guessNames);
+
+    const totalHides = CUPS.reduce(function (sum, cup) { return sum + hideNames[cup].length; }, 0);
+    const totalGuesses = CUPS.reduce(function (sum, cup) { return sum + guessNames[cup].length; }, 0);
+
+    // If you hid under cup X: you earn $1 unless a random guesser guessed X.
+    const hidePayoffByCup = {};
+    CUPS.forEach(function (cup) {
+      hidePayoffByCup[cup] = totalGuesses === 0 ? null : 1 - (guessNames[cup].length / totalGuesses);
+    });
+
+    // If you guessed cup X: you earn $1 if a random hider hid under X.
+    const guessPayoffByCup = {};
+    CUPS.forEach(function (cup) {
+      guessPayoffByCup[cup] = totalHides === 0 ? null : hideNames[cup].length / totalHides;
+    });
+
+    renderPayoffList(payoffHideListEl, "Cup", hidePayoffByCup);
+    renderPayoffList(payoffGuessListEl, "Cup", guessPayoffByCup);
+
+    listEl.replaceChildren();
+    if (rows.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "hpr-list-empty";
+      empty.textContent = "No submissions yet.";
+      listEl.appendChild(empty);
+    } else {
+      rows.slice(0, 50).forEach(function (r) {
+        const row = document.createElement("div");
+        row.className = "hpr-list-row";
+        const name = document.createElement("span");
+        name.textContent = r.screenname;
+        const choices = document.createElement("span");
+        choices.textContent = "Hid: " + r.hideChoice + " · Guessed: " + r.guessChoice;
+        row.appendChild(name);
+        row.appendChild(choices);
+        listEl.appendChild(row);
+      });
+    }
+  }, onRefused);
 });
 </script>
 

@@ -400,6 +400,7 @@ ul.task-list li input[type="checkbox"] {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { setUpGate } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -410,46 +411,6 @@ const firebaseConfig = {
   appId: "1:374038066922:web:f96537c4029ba45fc50993"
 };
 
-const CLASS_CODE = "gonoles";
-
-// --- Passcode gate ---
-const gateCard = document.getElementById("cer-gate-card");
-const gateForm = document.getElementById("cer-gate-form");
-const gateInput = document.getElementById("cer-gate-input");
-const gateError = document.getElementById("cer-gate-error");
-const contentEl = document.getElementById("cer-content");
-
-function unlock() {
-  gateCard.hidden = true;
-  contentEl.hidden = false;
-  try {
-    sessionStorage.setItem("cer-unlocked", "1");
-  } catch (err) {
-    // sessionStorage unavailable (private browsing, etc.) — unlock still works for this view.
-  }
-}
-
-let alreadyUnlocked = false;
-try {
-  alreadyUnlocked = sessionStorage.getItem("cer-unlocked") === "1";
-} catch (err) {
-  alreadyUnlocked = false;
-}
-if (alreadyUnlocked) {
-  unlock();
-}
-
-gateForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-  gateError.hidden = true;
-  if (gateInput.value.trim().toLowerCase() === CLASS_CODE) {
-    unlock();
-  } else {
-    gateError.hidden = false;
-    gateInput.value = "";
-    gateInput.focus();
-  }
-});
 
 // --- Live results ---
 const app = initializeApp(firebaseConfig);
@@ -586,18 +547,22 @@ const panels = [
   makeGamePanel("louisvilleAmount", "cer-chart-louisville", "cer-count-louisville", "cer-average-louisville", "cer-list-louisville")
 ];
 
-const q = query(collection(db, "certaintyEquivalentPublic"), orderBy("timestamp", "desc"));
+setUpGate("cer", function (code, onAllowed, onRefused) {
+  const q = query(collection(db, "classes", code, "certaintyEquivalentPublic"), orderBy("timestamp", "desc"));
 
-onSnapshot(q, function (snapshot) {
-  const rows = [];
-  snapshot.forEach(function (doc) {
-    const data = doc.data();
-    if (isFromToday(data.timestamp)) rows.push(data);
-  });
+  onSnapshot(q, function (snapshot) {
+    onAllowed();
 
-  panels.forEach(function (panel) {
-    panel.render(rows);
-  });
+    const rows = [];
+    snapshot.forEach(function (doc) {
+      const data = doc.data();
+      if (isFromToday(data.timestamp)) rows.push(data);
+    });
+
+    panels.forEach(function (panel) {
+      panel.render(rows);
+    });
+  }, onRefused);
 });
 </script>
 

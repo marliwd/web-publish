@@ -145,6 +145,17 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><a href="../classroom-experiments/speed-limit.html">← Back to the guessing form</a></p>
+<div id="sr-gate-card" class="sr-gate-card">
+<p class="sr-gate-label">Enter the class code to view results</p>
+<form id="sr-gate-form" class="sr-gate-form">
+<input type="password" id="sr-gate-input" class="sr-gate-input" placeholder="Code" autocomplete="off">
+<button type="submit" class="sr-submit">Unlock</button>
+</form>
+<p id="sr-gate-error" class="sr-gate-error" hidden="">That code isn't right — try again.</p>
+</div>
+
+<div id="sr-content" class="sr-content" hidden="">
+
 <div id="sr-card" class="sr-card">
 
 <div class="sr-stats">
@@ -173,7 +184,67 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 </div>
+
+</div>
 <style>
+.sr-gate-card {
+  max-width: 360px;
+  margin: 2.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+.sr-gate-label {
+  font-weight: 600;
+  margin-bottom: 0.9em;
+}
+
+.sr-gate-form {
+  display: flex;
+  gap: 0.5em;
+}
+
+.sr-gate-input {
+  flex: 1;
+  padding: 0.55em 0.7em;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.sr-gate-input:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44,123,229,0.15);
+}
+
+.sr-gate-error {
+  color: #c0392b;
+  font-size: 0.9em;
+  margin-top: 0.8em;
+}
+
+.sr-submit {
+  padding: 0.55em 1em;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.sr-submit:hover {
+  background: #1a63c9;
+}
+
 .sr-card {
   max-width: 900px;
   margin: 1.5em auto;
@@ -295,6 +366,7 @@ ul.task-list li input[type="checkbox"] {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { setUpGate } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -364,66 +436,70 @@ function isFromToday(timestamp) {
          d.getDate() === now.getDate();
 }
 
-const q = query(collection(db, "speedLimitPublic"), orderBy("timestamp", "desc"));
+setUpGate("sr", function (code, onAllowed, onRefused) {
+  const q = query(collection(db, "classes", code, "speedLimitPublic"), orderBy("timestamp", "desc"));
 
-onSnapshot(q, function (snapshot) {
-  const speeds = [];
-  const rows = [];
+  onSnapshot(q, function (snapshot) {
+    onAllowed();
 
-  snapshot.forEach(function (doc) {
-    const data = doc.data();
-    if (typeof data.speed === "number" && isFromToday(data.timestamp)) {
-      speeds.push(data.speed);
-      rows.push(data);
-    }
-  });
+    const speeds = [];
+    const rows = [];
 
-  countEl.textContent = speeds.length;
-
-  bucketNames = new Array(MAX_SPEED + 1).fill(null).map(function () { return []; });
-  rows.forEach(function (r) {
-    if (Number.isInteger(r.speed) && r.speed >= 0 && r.speed <= MAX_SPEED) {
-      bucketNames[r.speed].push(r.screenname);
-    }
-  });
-
-  const counts = bucketNames.map(function (names) { return names.length; });
-  const maxCount = Math.max(1, ...counts);
-
-  if (speeds.length === 0) {
-    averageEl.textContent = "–";
-    modeEl.textContent = "–";
-  } else {
-    const average = speeds.reduce((a, b) => a + b, 0) / speeds.length;
-    averageEl.textContent = average.toFixed(1);
-
-    const modeSpeed = counts.indexOf(maxCount);
-    modeEl.textContent = maxCount > 0 ? modeSpeed + " MPH" : "–";
-  }
-
-  bars.forEach(function (bar, idx) {
-    bar.style.height = Math.max(2, (counts[idx] / maxCount) * 150) + "px";
-  });
-
-  listEl.replaceChildren();
-  if (rows.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "sr-list-empty";
-    empty.textContent = "No submissions yet.";
-    listEl.appendChild(empty);
-  } else {
-    rows.slice(0, 50).forEach(function (r) {
-      const row = document.createElement("div");
-      row.className = "sr-list-row";
-      const name = document.createElement("span");
-      name.textContent = r.screenname;
-      const speed = document.createElement("span");
-      speed.textContent = r.speed + " MPH";
-      row.appendChild(name);
-      row.appendChild(speed);
-      listEl.appendChild(row);
+    snapshot.forEach(function (doc) {
+      const data = doc.data();
+      if (typeof data.speed === "number" && isFromToday(data.timestamp)) {
+        speeds.push(data.speed);
+        rows.push(data);
+      }
     });
-  }
+
+    countEl.textContent = speeds.length;
+
+    bucketNames = new Array(MAX_SPEED + 1).fill(null).map(function () { return []; });
+    rows.forEach(function (r) {
+      if (Number.isInteger(r.speed) && r.speed >= 0 && r.speed <= MAX_SPEED) {
+        bucketNames[r.speed].push(r.screenname);
+      }
+    });
+
+    const counts = bucketNames.map(function (names) { return names.length; });
+    const maxCount = Math.max(1, ...counts);
+
+    if (speeds.length === 0) {
+      averageEl.textContent = "–";
+      modeEl.textContent = "–";
+    } else {
+      const average = speeds.reduce((a, b) => a + b, 0) / speeds.length;
+      averageEl.textContent = average.toFixed(1);
+
+      const modeSpeed = counts.indexOf(maxCount);
+      modeEl.textContent = maxCount > 0 ? modeSpeed + " MPH" : "–";
+    }
+
+    bars.forEach(function (bar, idx) {
+      bar.style.height = Math.max(2, (counts[idx] / maxCount) * 150) + "px";
+    });
+
+    listEl.replaceChildren();
+    if (rows.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "sr-list-empty";
+      empty.textContent = "No submissions yet.";
+      listEl.appendChild(empty);
+    } else {
+      rows.slice(0, 50).forEach(function (r) {
+        const row = document.createElement("div");
+        row.className = "sr-list-row";
+        const name = document.createElement("span");
+        name.textContent = r.screenname;
+        const speed = document.createElement("span");
+        speed.textContent = r.speed + " MPH";
+        row.appendChild(name);
+        row.appendChild(speed);
+        listEl.appendChild(row);
+      });
+    }
+  }, onRefused);
 });
 </script>
 

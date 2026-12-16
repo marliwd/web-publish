@@ -173,6 +173,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <div class="ev-field">
+<label for="ev-classcode">Class code <span class="ev-hint">(given in class)</span></label>
+<input type="text" id="ev-classcode" name="ev-classcode" required="" autocomplete="off" autocapitalize="none">
+</div>
+
+<div class="ev-field">
 <label>Which would you choose?</label>
 <div class="ev-radio-col">
 <label class="ev-radio"><input type="radio" name="ev-choice" value="sure" required=""> Option A — $5 for sure</label>
@@ -381,6 +386,7 @@ Choice: <strong id="ev-confirm-choice"></strong>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { cleanCode, savedCode, saveCode } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -430,6 +436,8 @@ simulateBtn.addEventListener("click", function () {
 // --- Choice form ---
 const form = document.getElementById("ev-form");
 const errorEl = document.getElementById("ev-error");
+const codeInput = document.getElementById("ev-classcode");
+codeInput.defaultValue = savedCode(); // also survives form.reset()
 const confirmEl = document.getElementById("ev-confirm");
 const submitBtn = form.querySelector(".ev-submit");
 
@@ -443,6 +451,13 @@ form.addEventListener("submit", async function (event) {
 
   if (!name || !screenname) {
     errorEl.textContent = "Please fill in your name and screen name.";
+    errorEl.hidden = false;
+    return;
+  }
+
+  const classCode = cleanCode(codeInput.value);
+  if (!classCode) {
+    errorEl.textContent = "Please enter the class code (letters, numbers and hyphens only).";
     errorEl.hidden = false;
     return;
   }
@@ -466,12 +481,15 @@ form.addEventListener("submit", async function (event) {
       timestamp: serverTimestamp()
     };
     const privateRef = doc(collection(db, "expectedValueChoices"));
-    const publicRef = doc(db, "expectedValuePublic", privateRef.id);
+    const publicRef = doc(db, "classes", classCode, "expectedValuePublic", privateRef.id);
 
     const batch = writeBatch(db);
-    batch.set(privateRef, { name: name, ...publicRecord });
+    batch.set(privateRef, { name: name, classCode: classCode, ...publicRecord });
     batch.set(publicRef, publicRecord);
     await batch.commit();
+
+    saveCode(classCode);
+    codeInput.defaultValue = classCode;
 
     document.getElementById("ev-confirm-name").textContent = name;
     document.getElementById("ev-confirm-screenname").textContent = screenname;
@@ -481,7 +499,9 @@ form.addEventListener("submit", async function (event) {
     confirmEl.hidden = false;
   } catch (err) {
     console.error(err);
-    errorEl.textContent = "Something went wrong submitting your choice. Please try again.";
+    errorEl.textContent = err.code === "permission-denied"
+      ? "That class code isn't right. Check it and try again."
+      : "Something went wrong submitting your choice. Please try again.";
     errorEl.hidden = false;
   } finally {
     submitBtn.disabled = false;

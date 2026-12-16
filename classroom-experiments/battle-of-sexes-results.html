@@ -145,6 +145,17 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><a href="../classroom-experiments/battle-of-sexes.html">← Back to the choice form</a></p>
+<div id="bosr-gate-card" class="bosr-gate-card">
+<p class="bosr-gate-label">Enter the class code to view results</p>
+<form id="bosr-gate-form" class="bosr-gate-form">
+<input type="password" id="bosr-gate-input" class="bosr-gate-input" placeholder="Code" autocomplete="off">
+<button type="submit" class="bosr-submit">Unlock</button>
+</form>
+<p id="bosr-gate-error" class="bosr-gate-error" hidden="">That code isn't right — try again.</p>
+</div>
+
+<div id="bosr-content" class="bosr-content" hidden="">
+
 <div id="bosr-card" class="bosr-card">
 
 <div class="bosr-chart-section">
@@ -199,7 +210,67 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 </div>
+
+</div>
 <style>
+.bosr-gate-card {
+  max-width: 360px;
+  margin: 2.5em auto;
+  padding: 1.75em;
+  border-radius: 14px;
+  background: var(--bs-body-bg, #fff);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+.bosr-gate-label {
+  font-weight: 600;
+  margin-bottom: 0.9em;
+}
+
+.bosr-gate-form {
+  display: flex;
+  gap: 0.5em;
+}
+
+.bosr-gate-input {
+  flex: 1;
+  padding: 0.55em 0.7em;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.bosr-gate-input:focus {
+  outline: none;
+  border-color: #2c7be5;
+  box-shadow: 0 0 0 3px rgba(44,123,229,0.15);
+}
+
+.bosr-gate-error {
+  color: #c0392b;
+  font-size: 0.9em;
+  margin-top: 0.8em;
+}
+
+.bosr-submit {
+  padding: 0.55em 1em;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bosr-submit:hover {
+  background: #1a63c9;
+}
+
 .bosr-card {
   max-width: 700px;
   margin: 1.5em auto;
@@ -386,6 +457,7 @@ ul.task-list li input[type="checkbox"] {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { setUpGate } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -471,78 +543,82 @@ function isFromToday(timestamp) {
          d.getDate() === now.getDate();
 }
 
-const q = query(collection(db, "battleOfSexesPublic"), orderBy("timestamp", "desc"));
+setUpGate("bosr", function (code, onAllowed, onRefused) {
+  const q = query(collection(db, "classes", code, "battleOfSexesPublic"), orderBy("timestamp", "desc"));
 
-onSnapshot(q, function (snapshot) {
-  const femaleX = [];
-  const femaleY = [];
-  const maleX = [];
-  const maleY = [];
-  const rows = [];
+  onSnapshot(q, function (snapshot) {
+    onAllowed();
 
-  snapshot.forEach(function (doc) {
-    const data = doc.data();
-    if (
-      (data.gender === "female" || data.gender === "male") &&
-      (data.strategy === "X" || data.strategy === "Y") &&
-      isFromToday(data.timestamp)
-    ) {
-      rows.push(data);
-      if (data.gender === "female" && data.strategy === "X") femaleX.push(data.screenname);
-      if (data.gender === "female" && data.strategy === "Y") femaleY.push(data.screenname);
-      if (data.gender === "male" && data.strategy === "X") maleX.push(data.screenname);
-      if (data.gender === "male" && data.strategy === "Y") maleY.push(data.screenname);
-    }
-  });
+    const femaleX = [];
+    const femaleY = [];
+    const maleX = [];
+    const maleY = [];
+    const rows = [];
 
-  femaleTotalEl.textContent = femaleX.length + femaleY.length;
-  maleTotalEl.textContent = maleX.length + maleY.length;
-
-  buildBar(barFemaleEl, femaleX, femaleY);
-  buildBar(barMaleEl, maleX, maleY);
-
-  const maleTotal = maleX.length + maleY.length;
-  const femaleTotal = femaleX.length + femaleY.length;
-
-  if (maleTotal === 0) {
-    payoffFemaleXEl.textContent = "–";
-    payoffFemaleYEl.textContent = "–";
-  } else {
-    const pMaleX = maleX.length / maleTotal;
-    const pMaleY = maleY.length / maleTotal;
-    payoffFemaleXEl.textContent = (pMaleX * 2).toFixed(2);
-    payoffFemaleYEl.textContent = (pMaleY * 1).toFixed(2);
-  }
-
-  if (femaleTotal === 0) {
-    payoffMaleXEl.textContent = "–";
-    payoffMaleYEl.textContent = "–";
-  } else {
-    const pFemaleX = femaleX.length / femaleTotal;
-    const pFemaleY = femaleY.length / femaleTotal;
-    payoffMaleXEl.textContent = (pFemaleX * 1).toFixed(2);
-    payoffMaleYEl.textContent = (pFemaleY * 2).toFixed(2);
-  }
-
-  listEl.replaceChildren();
-  if (rows.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "bosr-list-empty";
-    empty.textContent = "No submissions yet.";
-    listEl.appendChild(empty);
-  } else {
-    rows.slice(0, 50).forEach(function (r) {
-      const row = document.createElement("div");
-      row.className = "bosr-list-row";
-      const name = document.createElement("span");
-      name.textContent = r.screenname + " (" + (r.gender === "female" ? "F" : "M") + ")";
-      const choice = document.createElement("span");
-      choice.textContent = "Event " + r.strategy;
-      row.appendChild(name);
-      row.appendChild(choice);
-      listEl.appendChild(row);
+    snapshot.forEach(function (doc) {
+      const data = doc.data();
+      if (
+        (data.gender === "female" || data.gender === "male") &&
+        (data.strategy === "X" || data.strategy === "Y") &&
+        isFromToday(data.timestamp)
+      ) {
+        rows.push(data);
+        if (data.gender === "female" && data.strategy === "X") femaleX.push(data.screenname);
+        if (data.gender === "female" && data.strategy === "Y") femaleY.push(data.screenname);
+        if (data.gender === "male" && data.strategy === "X") maleX.push(data.screenname);
+        if (data.gender === "male" && data.strategy === "Y") maleY.push(data.screenname);
+      }
     });
-  }
+
+    femaleTotalEl.textContent = femaleX.length + femaleY.length;
+    maleTotalEl.textContent = maleX.length + maleY.length;
+
+    buildBar(barFemaleEl, femaleX, femaleY);
+    buildBar(barMaleEl, maleX, maleY);
+
+    const maleTotal = maleX.length + maleY.length;
+    const femaleTotal = femaleX.length + femaleY.length;
+
+    if (maleTotal === 0) {
+      payoffFemaleXEl.textContent = "–";
+      payoffFemaleYEl.textContent = "–";
+    } else {
+      const pMaleX = maleX.length / maleTotal;
+      const pMaleY = maleY.length / maleTotal;
+      payoffFemaleXEl.textContent = (pMaleX * 2).toFixed(2);
+      payoffFemaleYEl.textContent = (pMaleY * 1).toFixed(2);
+    }
+
+    if (femaleTotal === 0) {
+      payoffMaleXEl.textContent = "–";
+      payoffMaleYEl.textContent = "–";
+    } else {
+      const pFemaleX = femaleX.length / femaleTotal;
+      const pFemaleY = femaleY.length / femaleTotal;
+      payoffMaleXEl.textContent = (pFemaleX * 1).toFixed(2);
+      payoffMaleYEl.textContent = (pFemaleY * 2).toFixed(2);
+    }
+
+    listEl.replaceChildren();
+    if (rows.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "bosr-list-empty";
+      empty.textContent = "No submissions yet.";
+      listEl.appendChild(empty);
+    } else {
+      rows.slice(0, 50).forEach(function (r) {
+        const row = document.createElement("div");
+        row.className = "bosr-list-row";
+        const name = document.createElement("span");
+        name.textContent = r.screenname + " (" + (r.gender === "female" ? "F" : "M") + ")";
+        const choice = document.createElement("span");
+        choice.textContent = "Event " + r.strategy;
+        row.appendChild(name);
+        row.appendChild(choice);
+        listEl.appendChild(row);
+      });
+    }
+  }, onRefused);
 });
 </script>
 

@@ -165,6 +165,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 <div class="hpx-field">
+<label for="hpx-classcode">Class code <span class="hpx-hint">(given in class)</span></label>
+<input type="text" id="hpx-classcode" name="hpx-classcode" required="" autocomplete="off" autocapitalize="none">
+</div>
+
+<div class="hpx-field">
 <label>Draw at random to decide where to hide your pea</label>
 <button type="button" id="hpx-flip-btn" class="hpx-flip-btn">Draw randomly</button>
 <p id="hpx-flip-result" class="hpx-flip-result">&nbsp;</p>
@@ -333,6 +338,7 @@ Your guess: <strong id="hpx-confirm-guess"></strong>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { cleanCode, savedCode, saveCode } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -378,6 +384,8 @@ flipBtn.addEventListener("click", function () {
 // --- Choice form ---
 const form = document.getElementById("hpx-form");
 const errorEl = document.getElementById("hpx-error");
+const codeInput = document.getElementById("hpx-classcode");
+codeInput.defaultValue = savedCode(); // also survives form.reset()
 const confirmEl = document.getElementById("hpx-confirm");
 const submitBtn = form.querySelector(".hpx-submit");
 
@@ -392,6 +400,13 @@ form.addEventListener("submit", async function (event) {
 
   if (!name || !screenname) {
     errorEl.textContent = "Please fill in your name and screen name.";
+    errorEl.hidden = false;
+    return;
+  }
+
+  const classCode = cleanCode(codeInput.value);
+  if (!classCode) {
+    errorEl.textContent = "Please enter the class code (letters, numbers and hyphens only).";
     errorEl.hidden = false;
     return;
   }
@@ -421,12 +436,15 @@ form.addEventListener("submit", async function (event) {
       timestamp: serverTimestamp()
     };
     const privateRef = doc(collection(db, "hidePeaRandomGuesses"));
-    const publicRef = doc(db, "hidePeaRandomPublic", privateRef.id);
+    const publicRef = doc(db, "classes", classCode, "hidePeaRandomPublic", privateRef.id);
 
     const batch = writeBatch(db);
-    batch.set(privateRef, { name: name, ...publicRecord });
+    batch.set(privateRef, { name: name, classCode: classCode, ...publicRecord });
     batch.set(publicRef, publicRecord);
     await batch.commit();
+
+    saveCode(classCode);
+    codeInput.defaultValue = classCode;
 
     document.getElementById("hpx-confirm-name").textContent = name;
     document.getElementById("hpx-confirm-screenname").textContent = screenname;
@@ -437,7 +455,9 @@ form.addEventListener("submit", async function (event) {
     confirmEl.hidden = false;
   } catch (err) {
     console.error(err);
-    errorEl.textContent = "Something went wrong submitting your choices. Please try again.";
+    errorEl.textContent = err.code === "permission-denied"
+      ? "That class code isn't right. Check it and try again."
+      : "Something went wrong submitting your choices. Please try again.";
     errorEl.hidden = false;
   } finally {
     submitBtn.disabled = false;

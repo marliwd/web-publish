@@ -195,6 +195,11 @@ ul.task-list li input[type="checkbox"] {
 <input type="text" id="ce-screenname" name="ce-screenname" required="">
 </div>
 
+<div class="ce-field">
+<label for="ce-classcode">Class code <span class="ce-hint">(given in class)</span></label>
+<input type="text" id="ce-classcode" name="ce-classcode" required="" autocomplete="off" autocapitalize="none">
+</div>
+
 <p id="ce-error" class="ce-error" hidden=""></p>
 
 <button type="submit" class="ce-submit">Submit both amounts</button>
@@ -378,6 +383,7 @@ Louisville amount: <strong id="ce-confirm-louisville"></strong>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import { getFirestore, collection, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { cleanCode, savedCode, saveCode } from "./class-code.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -433,6 +439,8 @@ document.querySelectorAll(".ce-simulate-btn").forEach(function (btn) {
 // --- Choice form ---
 const form = document.getElementById("ce-form");
 const errorEl = document.getElementById("ce-error");
+const codeInput = document.getElementById("ce-classcode");
+codeInput.defaultValue = savedCode(); // also survives form.reset()
 const confirmEl = document.getElementById("ce-confirm");
 const submitBtn = form.querySelector(".ce-submit");
 
@@ -458,6 +466,13 @@ form.addEventListener("submit", async function (event) {
     errorEl.hidden = false;
     return;
   }
+
+  const classCode = cleanCode(codeInput.value);
+  if (!classCode) {
+    errorEl.textContent = "Please enter the class code (letters, numbers and hyphens only).";
+    errorEl.hidden = false;
+    return;
+  }
   if (arkansasAmount === null || louisvilleAmount === null) {
     errorEl.textContent = "Both amounts must be numbers between $0 and $8.";
     errorEl.hidden = false;
@@ -477,12 +492,15 @@ form.addEventListener("submit", async function (event) {
       timestamp: serverTimestamp()
     };
     const privateRef = doc(collection(db, "certaintyEquivalentGuesses"));
-    const publicRef = doc(db, "certaintyEquivalentPublic", privateRef.id);
+    const publicRef = doc(db, "classes", classCode, "certaintyEquivalentPublic", privateRef.id);
 
     const batch = writeBatch(db);
-    batch.set(privateRef, { name: name, ...publicRecord });
+    batch.set(privateRef, { name: name, classCode: classCode, ...publicRecord });
     batch.set(publicRef, publicRecord);
     await batch.commit();
+
+    saveCode(classCode);
+    codeInput.defaultValue = classCode;
 
     document.getElementById("ce-confirm-name").textContent = name;
     document.getElementById("ce-confirm-screenname").textContent = screenname;
@@ -493,7 +511,9 @@ form.addEventListener("submit", async function (event) {
     confirmEl.hidden = false;
   } catch (err) {
     console.error(err);
-    errorEl.textContent = "Something went wrong submitting your amounts. Please try again.";
+    errorEl.textContent = err.code === "permission-denied"
+      ? "That class code isn't right. Check it and try again."
+      : "Something went wrong submitting your amounts. Please try again.";
     errorEl.hidden = false;
   } finally {
     submitBtn.disabled = false;
