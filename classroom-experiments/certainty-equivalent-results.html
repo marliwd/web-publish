@@ -586,7 +586,7 @@ const panels = [
   makeGamePanel("louisvilleAmount", "cer-chart-louisville", "cer-count-louisville", "cer-average-louisville", "cer-list-louisville")
 ];
 
-const q = query(collection(db, "certaintyEquivalentGuesses"), orderBy("timestamp", "desc"));
+const q = query(collection(db, "certaintyEquivalentPublic"), orderBy("timestamp", "desc"));
 
 onSnapshot(q, function (snapshot) {
   const rows = [];

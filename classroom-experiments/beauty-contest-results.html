@@ -364,7 +364,7 @@ function isFromToday(timestamp) {
          d.getDate() === now.getDate();
 }
 
-const q = query(collection(db, "beautyContestGuesses"), orderBy("timestamp", "desc"));
+const q = query(collection(db, "beautyContestPublic"), orderBy("timestamp", "desc"));
 
 onSnapshot(q, function (snapshot) {
   const guesses = [];

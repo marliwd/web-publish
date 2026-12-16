@@ -14,6 +14,20 @@
     "text": "You’re driving on a highway where the posted speed limit is 65 MPH. How fast are you actually driving? You’re better off the closer you are to the modal speed everyone else picks: go faster and you’ll be stuck behind slower drivers; go slower and you’ll get tailgated.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nYour speed (whole number MPH, 0–120)\n\n\n\n\n\nSubmit speed\n\n\n\nThanks,  — your speed has been recorded!\n\nScreen name: \nSpeed:  MPH\n\nView live results\nSubmit another response"
   },
   {
+    "objectID": "classroom-experiments/hide-the-pea.html",
+    "href": "classroom-experiments/hide-the-pea.html",
+    "title": "Hide the Pea (no randomizer allowed)",
+    "section": "",
+    "text": "You’ll do two things:\n\nHide a pea under one of three cups — Cup A, Cup B, or Cup C. Someone else will try to guess where it is. You win $1 if they guess wrong; you get $0 if they find it.\nGuess where someone else hid their pea. You win $1 if you guess right; $0 if you guess wrong.\n\nRule for this version: you may not flip a coin, roll a die, or use any other randomizing device to decide where to hide your pea. Just pick.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nWhere do you hide your pea? (no randomizer)\n\n Cup A\n Cup B\n Cup C\n\n\n\n\nWhere do you guess someone else hid theirs?\n\n Cup A\n Cup B\n Cup C\n\n\n\n\n\nSubmit\n\n\n\nThanks,  — your choices have been recorded!\n\nScreen name: \nYou hid your pea under: \nYour guess: \n\nView live results"
+  },
+  {
+    "objectID": "classroom-experiments/hide-the-pea-randomizer.html",
+    "href": "classroom-experiments/hide-the-pea-randomizer.html",
+    "title": "Hide the Pea (randomizer allowed)",
+    "section": "",
+    "text": "You’ll do two things:\n\nHide a pea under one of three cups — Cup A, Cup B, or Cup C. Someone else will try to guess where it is. You win $1 if they guess wrong; you get $0 if they find it.\nGuess where someone else hid their pea. You win $1 if you guess right; $0 if you guess wrong.\n\nRule for this version: you must use the random draw below to decide where to hide your pea. Whatever it lands on is your hiding choice.\nView live results →\n\n\n\n\nYour full name\n\n\n\n\nScreen name (shown on the in-class results)\n\n\n\n\nDraw at random to decide where to hide your pea\nDraw randomly\n \n\n\n\n\nWhere do you guess someone else hid theirs?\n\n Cup A\n Cup B\n Cup C\n\n\n\n\n\nSubmit\n\n\n\nThanks,  — your choices have been recorded!\n\nScreen name: \nThe random draw sent your pea to: \nYour guess: \n\nView live results"
+  },
+  {
     "objectID": "classroom-experiments/expected-value.html",
     "href": "classroom-experiments/expected-value.html",
     "title": "Expected Value: FSU vs. Virginia",
@@ -91,6 +105,20 @@
     "text": "← Back to the choice form\n\nEnter the class code to view results\n\n\nUnlock\n\nThat code isn't right — try again.\n\n\n\n\n\nWhat the class chose\n\n\n\nOption A — $5 sure (0)\n\n\n\nOption B — the bet (0)\n\n\n\n\n\n\nSimulate 10,000 alternate futures\nEach simulated future: FSU wins with 70% probability. If FSU wins, the bet pays $8; otherwise it pays $0.\nRun 10,000 simulated futures\n\n\n0\nFutures simulated\n\n\n–\nFSU won this share\n\n\n–\nAverage bet payout\n\n\nCompare that average to the guaranteed $5 from Option A."
   },
   {
+    "objectID": "classroom-experiments/hide-the-pea-randomizer-results.html",
+    "href": "classroom-experiments/hide-the-pea-randomizer-results.html",
+    "title": "Hide the Pea (randomizer allowed) — Live Results",
+    "section": "",
+    "text": "← Back to the choice form\n\nEnter the class code to view results\n\n\nUnlock\n\nThat code isn't right — try again.\n\n\n\n\n\nWhere the coin sent everyone's peas\n\n\n\n\nWhere the class guessed\n\n\n\n\nExpected payoffs\nBased on where the class actually guessed and hid today, here's what you'd expect to earn for each choice, if you were randomly paired against the rest of the class.\n\n\nIf you hid your pea under…\n\n\n\nIf you guessed…\n\n\n\n\n\n\nLatest submissions"
+  },
+  {
+    "objectID": "classroom-experiments/hide-the-pea-results.html",
+    "href": "classroom-experiments/hide-the-pea-results.html",
+    "title": "Hide the Pea (no randomizer) — Live Results",
+    "section": "",
+    "text": "← Back to the choice form\n\nEnter the class code to view results\n\n\nUnlock\n\nThat code isn't right — try again.\n\n\n\n\n\nWhere the class hid their peas\n\n\n\n\nWhere the class guessed\n\n\n\n\nExpected payoffs\nBased on where the class actually guessed and hid today, here's what you'd expect to earn for each choice, if you were randomly paired against the rest of the class.\n\n\nIf you hid your pea under…\n\n\n\nIf you guessed…\n\n\n\n\n\n\nLatest submissions"
+  },
+  {
     "objectID": "classroom-experiments/speed-limit-results.html",
     "href": "classroom-experiments/speed-limit-results.html",
     "title": "Speed Limit Game — Live Results",
@@ -102,6 +130,6 @@
     "href": "classroom-experiments.html",
     "title": "Classroom Experiments",
     "section": "",
-    "text": "Interactive activities I use in class. Each one links to a short live activity with results we can pull up and discuss together in class.\n\n2/3 of the Average — a classic game-theory guessing game about how far to reason through what everyone else is thinking.\nThe Speed Limit Game — a coordination game.\nBattle of the Sexes — a twist on the classical game (credit Ariel Rubinstein).\nExpected Value: FSU vs. Virginia — a sure thing vs. a bet, with 10,000 simulated futures to check your intuition.\nCertainty Equivalent: Two FSU Bets — how much guaranteed money is a risky bet worth to you?"
+    "text": "Interactive activities I use in class. Each one links to a short live activity with results we can pull up and discuss together in class.\n\n2/3 of the Average — a classic game-theory guessing game about how far to reason through what everyone else is thinking.\nThe Speed Limit Game — a coordination game.\nBattle of the Sexes — a twist on the classical game (credit Ariel Rubinstein).\nExpected Value: FSU vs. Virginia — a sure thing vs. a bet, with 10,000 simulated futures to check your intuition.\nCertainty Equivalent: Two FSU Bets — how much guaranteed money is a risky bet worth to you?\nHide the Pea (no randomizer)\nHide the Pea (with randomizer)"
   }
 ]

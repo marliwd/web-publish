@@ -480,7 +480,7 @@ function attachTooltip(el, label, names) {
   });
 }
 
-const q = query(collection(db, "expectedValueChoices"), orderBy("timestamp", "desc"));
+const q = query(collection(db, "expectedValuePublic"), orderBy("timestamp", "desc"));
 
 onSnapshot(q, function (snapshot) {
   const sureNames = [];

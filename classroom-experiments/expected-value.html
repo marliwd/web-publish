@@ -380,7 +380,7 @@ Choice: <strong id="ev-confirm-choice"></strong>
 </style>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { getFirestore, collection, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBU4YZ4O9Sn5cUcsnUOII6K_bbBbUUOhMo",
@@ -458,12 +458,20 @@ form.addEventListener("submit", async function (event) {
   submitBtn.textContent = "Submitting…";
 
   try {
-    await addDoc(collection(db, "expectedValueChoices"), {
-      name: name,
+    // Full names go only in the private collection, which visitors can't read.
+    // The results page reads the public copy. See firestore.rules.
+    const publicRecord = {
       screenname: screenname,
       choice: choice,
       timestamp: serverTimestamp()
-    });
+    };
+    const privateRef = doc(collection(db, "expectedValueChoices"));
+    const publicRef = doc(db, "expectedValuePublic", privateRef.id);
+
+    const batch = writeBatch(db);
+    batch.set(privateRef, { name: name, ...publicRecord });
+    batch.set(publicRef, publicRecord);
+    await batch.commit();
 
     document.getElementById("ev-confirm-name").textContent = name;
     document.getElementById("ev-confirm-screenname").textContent = screenname;
